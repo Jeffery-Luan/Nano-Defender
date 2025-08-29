@@ -1,0 +1,21 @@
+{
+  "repoUrl": "https://github.com/feit-comp30019/2024s2-project-22025s2-project-2-phx-legends",
+  "teamName": "Phx Legends",
+  "teamMembers": [
+    {
+      "name": "Yudong Luan",
+      "github": "JFRY-L",
+      "email": "yudluan@student.unimelb.edu.au"
+    },
+    {
+      "name": "Yujian Wang",
+      "github": "yujian2003",
+      "email": "Yujian2@student.unimelb.edu.au"
+    },
+    {
+      "name": "Jiashao Chen",
+      "github": "JiashaoC566",
+      "email": "jiashaoc@student.unimelb.edu.au"
+    }
+  ]
+}
