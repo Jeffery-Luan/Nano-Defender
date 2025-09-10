@@ -9,7 +9,7 @@
 - [Gameplay and Mechanics](#gameplay-and-mechanics)
 - [Art and Audio](#art-and-audio)
 - [User Interface](#user-interface)
-- [Tools](#tools)
+- [Tools and Timeline](#tools)
 
 ### Introduction
 
@@ -139,3 +139,35 @@ Semi-realistic cartoon style, glowing viruses, organic textures for organs. High
 Communication: Discord for daily chat
 
 Version Control: GitHub
+
+### Timeline:
+
+- Week 7: Game design document (GDD).
+
+- Week 8: Start making game. Using basic assets from the game jam.
+
+- Week 9: Game development.
+    - Charcter design: Jiashao Chen
+    - Enemy design: Yudong Luan
+    - Map design: Yujian Wang
+
+- Week 10: Art & Music design and UI.
+    - Map drawing:
+    - Music changing:
+    - UI design:
+
+- Week 11: Playtesting and bug fixing.
+
+- Week 12: Final touches and submission.
+
+#### Team submissions
+- [x] Milestone 1 | Team Declaration ... due Monday 1 September, 5.00 pm Melbourne time
+- [x] Milestone 2 | Game Design Document ... due Monday 15 September, 5.00 pm Melbourne time
+- [ ] Milestone 4 | Evaluation Demo ... due Monday 13 October, 5.00 pm Melbourne time
+- [ ] Milestone 5 | Gameplay Video ... due Monday 20 October, 5.00 pm Melbourne time
+- [ ] Milestone 6 | Final Submission ... due Wednesday 5 November, 5.00 pm Melbourne time
+
+#### Individual submissions
+- [ ] Milestone 3 | Team Member Evaluation 1 ... due Thursday 25 September, 5.00 pm Melbourne time
+- [ ] Milestone 7 | Team Member Evaluation 2 ... due Friday 7 November, 5.00 pm Melbourne time
+- [ ] Milestone 8 | Team Feedback Reflection ... due Sunday 9 November, 5.00 pm Melbourne time
