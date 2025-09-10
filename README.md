@@ -1,110 +1,141 @@
 # Game Design Document (GDD)
 
-Read the [project specification](https://github.com/feit-comp30019/project-2-specification) for details on what _actually_ needs to be covered here. While you should (obviously) delete everything here and replace it with an actual GDD before submitting your project, you may wish to keep a copy of it as a cheat sheet for how to use "GitHub flavoured markdown".
-
-Ensure that _your game design document_ is `well written` and formatted **appropriately**.
-Below are examples of markdown features available on GitHub that might be useful, though this is not an exhaustive list, nor is it required that you use all of these features.
-
 ### Table of contents
 
 - [Introduction](#introduction)
-- [Emojis and Icons :boom:](#emojis-and-icons)
-- [Using Images](#using-images)
-- [Code Snipets](#code-snippets)
-- [Tables and Lists](#tables-and-lists)
-- [Maths and Diagrams](#maths-and-diagrams)
-- [References](#references)
+- [Game Overview](#game-overview)
+- [Genre](#genre)
+- [Story and Narrative](#story-and-narrative)
+- [Gameplay and Mechanics](#gameplay-and-mechanics)
+- [Art and Audio](#art-and-audio)
+- [User Interface](#user-interface)
+- [Tools](#tools)
 
 ### Introduction
 
-_Exciting title_ is a first-person shooter (FPS) set in... we're not sure yet. It's a bit like _Doom_ meets _Animal Crossing_, but with a twist. The player must...
+#### Title: Nano Defender
+##### Microscope: A 2D side-scrolling action-platformer set inside the human body.
 
-> "This is a quote from the game designer, explaining why this game is going to be the best thing since sliced bread." - Game Designer
+The player controls a microscopic medical robot, designed to fight infections by engineering custom nano-pill projectiles to kill viruses, bacteria, and other harmful agents.
 
-### Emojis and Icons
+### Game Overview
 
-Check out [this page](https://github-emoji-picker.rickstaa.dev/) for a list of emojis/icons that you can use in your markdown. For example, you can use :sparkles: to make things sparkle! Use them sparingly and selectively, as too many emojis can be distracting, and some aren't super appropriate for a GDD. :wink: :wink: :wink:
+#### Core Concept:
 
-### Using Images
+A 2D side-scrolling platformer where the player controls a microscopic medical robot travelling inside the human body. The robot crafts nano-pill projectiles to fight viruses, bacteria, and mutated cells.
 
-Remember that your GDD should be a very visual document! It's easy to include images or gifs in your markdown, like this:
+## Genre:
 
-<p align="center">
-  <img src="Images/sample.gif" width="300">
-</p>
+Action-platformer (similar to Hollow Knight, Ori and the Blind Forest).
 
-### Code Snippets
+#### Target Audience:
 
-Code is unlikely to be needed much (if at all) in your GDD, but it's still handy to know how to embed it. If you do include any `code snippets`, be sure to explain them properly.
+Casual players (13–30 years), students interested in science/biology themes, fans of 2D action-adventure games.
 
-```c#
-public class CameraController : MonoBehaviour
-{
-    void Start ()
-    {
-        // Do something...
-    }
-}
-```
+#### Unique Selling Points (USPs):
 
-### Tables and Lists
+- Educational theme (learn about organs/viruses in a gamified way).
 
-You can create tables using markdown, though it's a bit fiddly and not super customisable. Here's an example:
+- Upgrading system tied to biology (enzymes -> proteins → pill upgrades).
 
-| Column 1 | Column 2 | Column 3 |
-| -------- | -------- | -------- |
-| Row 1    | Row 1    | Row 1    |
-| Row 2    | Row 2    | Row 2    |
-| Row 3    | Row 3    | Row 3    |
+- Bosses based on real biological threats (e.g., Alpha Virus, Rogue Immune Cell).
 
-You can also create lists, like this:
+## Story and Narrative
 
-- Item 1
-- Item 2
-- Item 3
+#### Backstory:
 
-Or like this:
+A patient is infected with a dangerous mutating virus. Scientists shrink and deploy the Nano Defender into the body to eradicate the infection before it causes irreparable harm.
 
-1. Item 1
-2. Item 2
-3. Item 3
+#### Characters:
 
-Or even nested lists like this:
+Player Character: Nano Defender – a tiny autonomous robot with modular weapons.
 
-1. Item 1
-   - Item 1.1
-   - Item 1.2
-2. Item 2
-   - Item 2.1
-   - Item 2.2
+#### Enemies:
 
-### Maths and Diagrams
+- Standard viruses (swarms, weak but numerous).
 
-Like code, maths probably won't feature much in your GDD, but it's worth knowing that you can use LaTeX to write equations, and have them automatically render in your markdown:
+- Bacteria (shoot toxins).
 
-$$\left( \sum_{k=1}^n a_k b_k \right)^2 \leq \left( \sum_{k=1}^n a_k^2 \right) \left( \sum_{k=1}^n b_k^2 \right)$$
+- Rogue immune cells (accidentally target the robot).
 
-... [look here](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions) if you want to learn more about this.
+#### Bosses:
 
-It's also possible to [create diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams) via GitHub flavoured markdown using an integrated tool called Mermaid. This is a pretty powerful tool, and it's worth checking out [this](https://mermaid.js.org/intro/) guide for more information on what it can do. As a quick example, here's a flowchart:
+- Alpha Virus (lungs).
 
-```mermaid
-graph LR
-    A[Hard edge] -->|Link text| B(Round edge)
-    B --> C{Decision}
-    C -->|One| D[Result one]
-    C -->|Two| E[Result two]
-```
+- Neural Parasite (brain).
 
-Pretty neat, huh? You can also create sequence diagrams, Gantt charts, class diagrams, and more. Check out the [Mermaid Live Editor](https://mermaid-js.github.io/mermaid-live-editor/) to see what's possible.
+#### Narrative Progression:
 
-### References
+Each level corresponds to an organ, culminating in a boss fight. The story unfolds via short cutscenes explaining the patient’s worsening condition and the Nano Defender’s mission.
 
-Need more help? Check out these resources, which everything in this document is based on:
 
-- [GitHub Flavoured Markdown](https://guides.github.com/features/mastering-markdown/) (official guide)
-- [GitHub LaTeX](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/writing-mathematical-expressions)
-- [GitHub Diagrams](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams)
-- [Mermaid Docs](https://mermaid-js.github.io/mermaid/#/)
-- [Mermaid Live Editor](https://mermaid-js.github.io/mermaid-live-editor/)
-- [Emoji Picker](https://github-emoji-picker.rickstaa.dev/)
+## Gameplay and Mechanics
+
+
+| Action            | Default Key
+| --------          | --------
+| Move left/righT   | A/D
+| Jump              | Space
+| Shoot pill        | J/Left Click
+| Switch pill type  | Q/E
+| Dash              | Shift
+
+#### Progression:
+
+- Start: Robot enters bloodstream (tutorial).
+
+- Mid-game: Unlocks new pill types (freeze pill, shock pill).
+
+- End: Final boss in brain, patient recovery.
+
+#### Gameplay Mechanics:
+
+- Crafting pills using collected biological resources.
+
+- Combat (shooting, dodging, dashing).
+
+- Platforming (moving through veins, dodging hazards).
+
+- Health and stamina system.
+
+## Art and Audio
+
+### Art Style:
+
+Semi-realistic cartoon style, glowing viruses, organic textures for organs. High contrast between enemies and environment.
+
+### Colours:
+
+- Warm reds/pinks for bloodstream.
+
+- Acidic greens for stomach.
+
+- Electric blues/purples for brain.
+
+### Sound & Music:
+
+- Futuristic electronic beats.
+
+- Ambient body sounds (heartbeat).
+
+- Unique sound effects per pill type (electric crackle, freeze shatter, acid fizz).
+
+## User Interface (UI)
+
+### In-game UI:
+
+- Player avater
+
+- Health Point (robot durability).
+
+### Menus:
+
+- Start screen with title/logo.
+
+- Pause menu (resume, settings, quit).
+
+## Tools
+
+Communication: Discord for daily chat
+
+Version Control: GitHub
