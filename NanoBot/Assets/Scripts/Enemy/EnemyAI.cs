@@ -3,39 +3,45 @@ using UnityEngine.AI;
 
 public class EnemyAI : MonoBehaviour
 {
-    public Transform[] patrolPoints;     // 巡逻点
-    private int currentPatrolIndex = 0;
-    private NavMeshAgent agent;
-
-    public Transform player;             // 玩家目标
-    public float detectionRange = 10f;   // 发现玩家的距离
-    public float chaseSpeed = 5f;
+    public Transform player;
+    public float detectionRange = 10f;
+    public float chaseSpeed = 4f;
     public float patrolSpeed = 2f;
+    public float attackRange = 2f;
+    public int attackDamage = 10;
+    public float attackCooldown = 1.5f;
 
-    private enum State { Patrol, Chase }
+    private NavMeshAgent agent;
+    private int patrolIndex = 0;
+    public Transform[] patrolPoints;
+
+    private float nextAttackTime = 0f;
+
+    private enum State { Patrol, Chase, Attack }
     private State state = State.Patrol;
 
     void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         agent.speed = patrolSpeed;
-        GoToNextPatrolPoint();
+        GoToNextPatrol();
     }
 
     void Update()
     {
-        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+        float distToPlayer = Vector3.Distance(transform.position, player.position);
 
-        if (distanceToPlayer <= detectionRange)
+        if (distToPlayer <= attackRange)
+        {
+            state = State.Attack;
+        }
+        else if (distToPlayer <= detectionRange)
         {
             state = State.Chase;
         }
-        else if (state == State.Chase && distanceToPlayer > detectionRange * 1.5f)
+        else
         {
-            // 玩家跑远，恢复巡逻
             state = State.Patrol;
-            agent.speed = patrolSpeed;
-            GoToNextPatrolPoint();
         }
 
         if (state == State.Patrol)
@@ -46,27 +52,52 @@ public class EnemyAI : MonoBehaviour
         {
             Chase();
         }
+        else if (state == State.Attack)
+        {
+            Attack();
+        }
     }
 
     void Patrol()
     {
+        agent.speed = patrolSpeed;
         if (!agent.pathPending && agent.remainingDistance < 0.5f)
         {
-            GoToNextPatrolPoint();
+            GoToNextPatrol();
         }
     }
 
     void Chase()
     {
         agent.speed = chaseSpeed;
-        agent.destination = player.position;
+        agent.SetDestination(player.position);
     }
 
-    void GoToNextPatrolPoint()
+    void Attack()
+    {
+        agent.SetDestination(transform.position); // 停止移动
+
+        // 面向玩家
+        Vector3 lookDir = (player.position - transform.position).normalized;
+        lookDir.y = 0;
+        transform.rotation = Quaternion.LookRotation(lookDir);
+
+        if (Time.time >= nextAttackTime)
+        {
+            Health playerHealth = player.GetComponent<Health>();
+            if (playerHealth != null)
+            {
+                playerHealth.TakeDamage(attackDamage);
+                Debug.Log("Enemy attacked player for " + attackDamage + " damage!");
+            }
+            nextAttackTime = Time.time + attackCooldown;
+        }
+    }
+
+    void GoToNextPatrol()
     {
         if (patrolPoints.Length == 0) return;
-
-        agent.destination = patrolPoints[currentPatrolIndex].position;
-        currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
+        agent.destination = patrolPoints[patrolIndex].position;
+        patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
     }
 }
