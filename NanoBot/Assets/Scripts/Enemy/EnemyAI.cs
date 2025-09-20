@@ -1,57 +1,72 @@
 using UnityEngine;
-using UnityEngine.AI;   // NavMeshAgent 在这里
+using UnityEngine.AI;
 
 public class EnemyAI : MonoBehaviour
 {
-    [Header("References")]
-    public Transform player;
-    public Transform[] patrolPoints;
-
-    [Header("Behaviours")]
-    public float detectRange = 12f;
-    public float attackRange = 2f;
-
+    public Transform[] patrolPoints;     // 巡逻点
+    private int currentPatrolIndex = 0;
     private NavMeshAgent agent;
-    private int patrolIndex;
 
-    void Awake()
+    public Transform player;             // 玩家目标
+    public float detectionRange = 10f;   // 发现玩家的距离
+    public float chaseSpeed = 5f;
+    public float patrolSpeed = 2f;
+
+    private enum State { Patrol, Chase }
+    private State state = State.Patrol;
+
+    void Start()
     {
         agent = GetComponent<NavMeshAgent>();
+        agent.speed = patrolSpeed;
+        GoToNextPatrolPoint();
     }
 
     void Update()
     {
-        if (!player)
+        float distanceToPlayer = Vector3.Distance(transform.position, player.position);
+
+        if (distanceToPlayer <= detectionRange)
         {
-            Patrol();
-            return;
+            state = State.Chase;
+        }
+        else if (state == State.Chase && distanceToPlayer > detectionRange * 1.5f)
+        {
+            // 玩家跑远，恢复巡逻
+            state = State.Patrol;
+            agent.speed = patrolSpeed;
+            GoToNextPatrolPoint();
         }
 
-        float d = Vector3.Distance(transform.position, player.position);
-
-        if (d <= detectRange)
-        {
-            // 追击
-            agent.stoppingDistance = attackRange;
-            agent.SetDestination(player.position);
-
-            // 到达攻击距离可在此触发攻击
-            // if (d <= attackRange) { ... }
-        }
-        else
+        if (state == State.Patrol)
         {
             Patrol();
+        }
+        else if (state == State.Chase)
+        {
+            Chase();
         }
     }
 
     void Patrol()
     {
-        if (patrolPoints == null || patrolPoints.Length == 0) return;
-
-        if (!agent.pathPending && agent.remainingDistance <= 0.25f)
+        if (!agent.pathPending && agent.remainingDistance < 0.5f)
         {
-            agent.SetDestination(patrolPoints[patrolIndex].position);
-            patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
+            GoToNextPatrolPoint();
         }
+    }
+
+    void Chase()
+    {
+        agent.speed = chaseSpeed;
+        agent.destination = player.position;
+    }
+
+    void GoToNextPatrolPoint()
+    {
+        if (patrolPoints.Length == 0) return;
+
+        agent.destination = patrolPoints[currentPatrolIndex].position;
+        currentPatrolIndex = (currentPatrolIndex + 1) % patrolPoints.Length;
     }
 }

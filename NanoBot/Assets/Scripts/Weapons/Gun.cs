@@ -21,15 +21,19 @@ public class Gun : MonoBehaviour
 
     void Shoot()
     {
+        // 获取摄像机中心射线
+        Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.48f, 0.51f, 0f));
+        Vector3 shootDirection = ray.direction;
+
         // 生成子弹并稍微偏移，避免碰到自己
         GameObject bullet = Instantiate(
             bulletPrefab,
-            firePoint.position + firePoint.forward * 0.7f,
-            Quaternion.LookRotation(firePoint.forward)
+            firePoint.position + shootDirection * 0.7f,
+            Quaternion.LookRotation(shootDirection)
         );
 
         Rigidbody rb = bullet.GetComponent<Rigidbody>();
-        rb.linearVelocity = firePoint.forward * bulletSpeed;
+        rb.linearVelocity = shootDirection * bulletSpeed;
 
         Debug.Log("Bullet fired at " + rb.linearVelocity);
     }
