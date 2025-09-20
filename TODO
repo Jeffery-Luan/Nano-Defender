@@ -1,0 +1,17 @@
+GamePlay:
+    EnemyAI: Automatically resume patrol system after losing sight of players.
+        Add anmiation when tracing
+    Player: lose health when hit by enemy
+        Add animation when hit
+        Gameover when health = 0
+    Bullet: different kinds of bullet
+        different shooting type
+UI:
+    Start menu: Start/Setting/Quit
+    HUD: avater, bullet type, shooting type
+    Pause menu: Resume/Setting/Quit
+    GameOver menu: Restart/Quit
+    Setting: Sound, Music, Resolution
+Art:
+    model style
+    music

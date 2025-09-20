@@ -14,7 +14,7 @@
 ### Introduction
 
 #### Title: Nano Defender
-##### Microscope: A 2D side-scrolling action-platformer set inside the human body.
+##### Microscope: A 3D First-Person-Shooting(FPS) game inside the human body.
 
 The player controls a microscopic medical robot, designed to fight infections by engineering custom nano-pill projectiles to kill viruses, bacteria, and other harmful agents.
 
@@ -22,7 +22,7 @@ The player controls a microscopic medical robot, designed to fight infections by
 
 #### Core Concept:
 
-A 2D side-scrolling platformer where the player controls a microscopic medical robot travelling inside the human body. The robot crafts nano-pill projectiles to fight viruses, bacteria, and mutated cells.
+A 3D First-Person-Shooting(FPS) game platformer where the player controls a microscopic medical robot travelling inside the human body. The robot crafts nano-pill projectiles to fight viruses, bacteria, and mutated cells.
 
 ## Genre:
 
@@ -72,13 +72,14 @@ Each level corresponds to an organ, culminating in a boss fight. The story unfol
 ## Gameplay and Mechanics
 
 
-| Action            | Default Key
-| --------          | --------
-| Move left/righT   | A/D
-| Jump              | Space
-| Shoot pill        | J/Left Click
-| Switch pill type  | Q/E
-| Dash              | Shift
+| Action                | Default Key
+| --------              | --------
+| Move left/righT       | A/D
+| Jump                  | Space
+| Shoot pill            | J/Left Click
+| Switch pill type      | Q/E
+| Shift shooting type   | F
+| Dash                  | Shift
 
 #### Progression:
 
