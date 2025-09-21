@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    public float lifetime = 3f;   // 子弹存在时间
+    public float lifetime = 0.005f;   // 子弹存在时间
     public int damage = 20;
 
     void Start()

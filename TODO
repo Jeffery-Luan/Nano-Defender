@@ -1,7 +1,7 @@
 GamePlay:
     EnemyAI: Automatically resume patrol system after losing sight of players.
         Add anmiation when tracing
-    Player: lose health when hit by enemy
+    Player: 
         Add animation when hit
         Gameover when health = 0
     Bullet: different kinds of bullet
