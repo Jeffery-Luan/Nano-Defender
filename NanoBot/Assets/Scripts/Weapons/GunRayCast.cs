@@ -1,19 +1,52 @@
 using UnityEngine;
+using System.Collections;
 
-public class GunRaycast : MonoBehaviour
+[RequireComponent(typeof(LineRenderer))]
+public class GunRayCast : MonoBehaviour
 {
-    public Camera fpsCam;           // 拖 Main Camera
-    public Transform firePoint;     // 枪口位置
-    public LineRenderer lineRenderer;
-    public float range = 100f;
-    public int damage = 10;
-    public float fireRate = 0.1f;   // 射速 (0.1 秒一发 = 600 RPM)
+    [Header("References")]
+    public Camera fpsCam;          // 拖 Main Camera
+    public Transform firePoint;    // 拖 FirePoint (枪口)
+    private LineRenderer lineRenderer;
+
+    [Header("Gun Settings")]
+    public float range = 100f;     // 射程
+    public float damage = 20f;     // 伤害（可以传给敌人）
+    public float fireRate = 0.1f;  // 开火间隔
+    public float lineDuration = 0.05f; // 弹道显示时间
 
     private float nextFireTime = 0f;
 
+    void Start()
+    {
+        lineRenderer = GetComponent<LineRenderer>();
+        lineRenderer.positionCount = 2;
+        lineRenderer.enabled = false;
+
+        // 线宽
+        lineRenderer.startWidth = 0.02f;
+        lineRenderer.endWidth = 0.02f;
+
+        // 确保有材质（避免紫色）
+        if (lineRenderer.material == null)
+        {
+            lineRenderer.material = new Material(Shader.Find("Sprites/Default"));
+            lineRenderer.startColor = Color.yellow;
+            lineRenderer.endColor = Color.yellow;
+        }
+
+        // 自动绑定相机（如果没手动赋值）
+        if (fpsCam == null)
+        {
+            fpsCam = Camera.main;
+        }
+    }
+
     void Update()
     {
-        if (Input.GetMouseButton(0) && Time.time >= nextFireTime)
+        if (Time.timeScale == 0f) return; // 游戏暂停或在开始菜单 → 不允许射击
+        
+        if (Input.GetButton("Fire1") && Time.time >= nextFireTime)
         {
             nextFireTime = Time.time + fireRate;
             Shoot();
@@ -22,38 +55,40 @@ public class GunRaycast : MonoBehaviour
 
     void Shoot()
     {
-        Vector3 targetPoint;
-
         // 从屏幕中心发射射线
         Ray ray = fpsCam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
-        if (Physics.Raycast(ray, out RaycastHit hit, range))
+        RaycastHit hit;
+        Vector3 targetPoint;
+
+        if (Physics.Raycast(ray, out hit, range))
         {
             targetPoint = hit.point;
+            Debug.Log("Hit: " + hit.collider.name);
 
-            // 命中敌人就扣血
-            Health target = hit.collider.GetComponent<Health>();
-            if (target != null)
+            // 统一使用 Health 脚本
+            Health health = hit.collider.GetComponent<Health>();
+            if (health != null)
             {
-                target.TakeDamage(damage);
+                health.TakeDamage((int)damage);
             }
         }
         else
         {
-            // 没击中 → 指向远点
-            targetPoint = ray.GetPoint(range);
+            targetPoint = ray.origin + ray.direction * range;
         }
 
-        // 显示弹道
-        StartCoroutine(ShowBulletTrail(targetPoint));
+        // 画线：枪口到目标点
+        StartCoroutine(ShowLine(firePoint.position, targetPoint));
     }
 
-    System.Collections.IEnumerator ShowBulletTrail(Vector3 targetPoint)
+    IEnumerator ShowLine(Vector3 start, Vector3 end)
     {
+        lineRenderer.SetPosition(0, start);
+        lineRenderer.SetPosition(1, end);
         lineRenderer.enabled = true;
-        lineRenderer.SetPosition(0, firePoint.position);
-        lineRenderer.SetPosition(1, targetPoint);
 
-        yield return new WaitForSeconds(0.05f); // 弹道显示时间
+        yield return new WaitForSeconds(lineDuration);
+
         lineRenderer.enabled = false;
     }
 }

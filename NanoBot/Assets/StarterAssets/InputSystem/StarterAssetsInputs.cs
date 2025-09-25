@@ -53,7 +53,6 @@ namespace StarterAssets
 
 		public void LookInput(Vector2 newLookDirection)
 		{
-			Debug.Log("Look Input: " + newLookDirection);
 			look = newLookDirection;
 		}
 
