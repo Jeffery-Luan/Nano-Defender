@@ -15,7 +15,20 @@ public class Health : MonoBehaviour
     public MonoBehaviour[] disableOnDeath;       // 例如 FirstPersonController, GunRayCast
     public GameObject[] hideOnDeath;             // 例如 WeaponHolder/枪模型
 
+    [Header("Hit Feedback (Player Only)")]
+    public Image damageVignette;                 // 全屏红色 Image（UI），Raycast Target 关闭
+    [Range(0f, 1f)] public float vignetteMaxAlpha = 0.45f;
+    public float vignetteFadeOutSpeed = 2.0f;    // 渐隐速度（每秒减小的alpha量）
+    [Range(0f, 1f)] public float vignetteOnHitAlpha = 0.45f; // 受击瞬间叠加到的alpha
+
+    public AudioSource audioSource;              // 挂在玩家身上的 AudioSource
+    public AudioClip[] hurtClips;                // 受击音效（咳嗽/喘息等）
+    [Range(0f, 1f)] public float hurtVolume = 1f;
+    public float hurtSfxCooldown = 0.35f;        // 受击音效冷却，避免短时间连打太吵
+
     UIManager ui;
+    float _vignetteAlpha = 0f;
+    float _lastHurtSfxTime = -999f;
 
     void Awake()
     {
@@ -26,14 +39,69 @@ public class Health : MonoBehaviour
             healthSlider.value = currentHealth;
         }
         ui = FindObjectOfType<UIManager>();
+
+        // 初始化红屏透明度为0
+        if (damageVignette)
+        {
+            var c = damageVignette.color;
+            c.a = 0f;
+            damageVignette.color = c;
+        }
+    }
+
+    void Update()
+    {
+        // 只有玩家才做红屏渐隐
+        if (isPlayer && damageVignette && _vignetteAlpha > 0f)
+        {
+            _vignetteAlpha = Mathf.Max(0f, _vignetteAlpha - vignetteFadeOutSpeed * Time.deltaTime);
+            ApplyVignetteAlpha();
+        }
     }
 
     public void TakeDamage(int amount)
     {
         if (currentHealth <= 0) return;          // 已死亡就不再处理
+
         currentHealth = Mathf.Max(0, currentHealth - amount);
         if (healthSlider) healthSlider.value = currentHealth;
-        if (currentHealth == 0) Die();
+
+        if (isPlayer)
+        {
+            OnPlayerHitFeedback();
+        }
+
+        if (currentHealth == 0)
+            Die();
+    }
+
+    void OnPlayerHitFeedback()
+    {
+        // 1) 红屏闪烁（叠加到指定透明度）
+        if (damageVignette)
+        {
+            _vignetteAlpha = Mathf.Clamp01(Mathf.Max(_vignetteAlpha, vignetteOnHitAlpha));
+            _vignetteAlpha = Mathf.Min(_vignetteAlpha, vignetteMaxAlpha);
+            ApplyVignetteAlpha();
+        }
+
+        // 2) 受击音效（带冷却）
+        if (audioSource && hurtClips != null && hurtClips.Length > 0)
+        {
+            if (Time.time - _lastHurtSfxTime >= hurtSfxCooldown)
+            {
+                var clip = hurtClips[Random.Range(0, hurtClips.Length)];
+                if (clip) audioSource.PlayOneShot(clip, hurtVolume);
+                _lastHurtSfxTime = Time.time;
+            }
+        }
+    }
+
+    void ApplyVignetteAlpha()
+    {
+        var c = damageVignette.color;
+        c.a = _vignetteAlpha;
+        damageVignette.color = c;
     }
 
     void Die()
@@ -48,6 +116,13 @@ public class Health : MonoBehaviour
             if (ui) ui.GameOver();
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
+
+            // 3) 玩家死亡时保持一个较强的红屏（可选）
+            if (damageVignette)
+            {
+                _vignetteAlpha = vignetteMaxAlpha;
+                ApplyVignetteAlpha();
+            }
         }
         else
         {
