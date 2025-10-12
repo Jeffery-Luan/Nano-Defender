@@ -54,6 +54,8 @@ Quantitative: Descriptive statistics (averages and frequency counts) for perform
 
 Findings from both analyses will guide improvements in gameplay balance, interface clarity, and overall user experience.
 
+This evaluation will help the team identify key usability and engagement issues before the final milestone.
+
 Evaluation Goals
 
 Our evaluation aims to:
@@ -95,4 +97,5 @@ TODO - see specification for details
 ## References and External Resources
 
 TODO - see specification for details
+
 
