@@ -19,7 +19,66 @@ placeholder for it [here](README.md).
 
 ## Evaluation Plan
 
-TODO - see specification for details
+Evaluation Techniques
+
+Our team will use two complementary evaluation methods:
+
+Querying technique — Interviews
+We will conduct semi-structured interviews with users after they finish playing the game. An interview outline will be prepared in advance, but we will remain neutral and avoid leading questions. With participants’ consent, we will record the interviews to capture detailed and authentic feedback. This method provides rich qualitative insights into player experience.
+
+Observational technique — Post-task walkthrough
+Participants will play through the game without interruption. Afterward, they will walk us through their experience, explaining their thoughts and decisions. This allows us to observe natural behavior and immersion levels while still clarifying key moments. Gameplay sessions will be screen-recorded for later analysis.
+
+Participants
+
+We will recruit 10 participants from the social networks of our team members.
+
+5 players who regularly play online shooting games (e.g., CS2, Overwatch)
+3 single-player shooting game players (Doom, Far Cry)
+2 single-player RPG players (Baldur’s Gate 3, Final Fantasy VII)
+This diversity ensures a representative sample of our target audience — players familiar with action and shooting mechanics.
+
+Data Collection
+
+We will collect both qualitative and quantitative data.
+
+Qualitative: Player comments, interview recordings, and observation notes on user behaviors and emotions.
+Quantitative: Task completion time, number of deaths/retries, completion rate, and post-game satisfaction (1–5 scale).
+
+We will use screen recording software to capture sessions, record audio during interviews, and collect post-game feedback via Google Forms. All data will be stored securely and used only for analysis.
+
+Data Analysis
+
+Qualitative: Thematic analysis of interviews and observation notes to identify recurring usability issues, frustrations, and positive experiences.
+Quantitative: Descriptive statistics (averages and frequency counts) for performance metrics and satisfaction scores.
+
+Findings from both analyses will guide improvements in gameplay balance, interface clarity, and overall user experience.
+
+Evaluation Goals
+
+Our evaluation aims to:
+
+Assess whether players understand the mechanics and objectives without external help.
+Evaluate the intuitiveness of controls and interface responsiveness.
+Identify gameplay balance issues affecting enjoyment or progression.
+Measure player engagement and overall satisfaction.
+Gather actionable feedback for design improvement.
+
+Responsibilities
+
+Interview preparation and sessions: Yujian Wang, Jiashao Chen
+Observation and note-taking: Yujian Wang, Jiashao Chen
+Data collection and organization: Yudong Luan
+Data analysis and interpretation: Yudong Luan
+Report writing and coordination: All members collaboratively
+
+Each member will contribute to both evaluation and analysis for consistency.
+
+Timeline
+
+Oct 20: Complete user evaluation sessions
+Oct 26: Analyse results and make design adjustments
+Nov 5: Finalise report and prepare final submission
 
 ## Evaluation Report
 
@@ -36,3 +95,4 @@ TODO - see specification for details
 ## References and External Resources
 
 TODO - see specification for details
+
