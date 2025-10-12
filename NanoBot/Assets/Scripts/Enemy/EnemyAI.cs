@@ -21,7 +21,7 @@ public class EnemyAI : MonoBehaviour
     public float arriveTolerance = 0.5f;
 
     [Header("NavMesh Safety")]
-    public float snapToNavMeshMaxDistance = 10f; // 建议调到 10~20
+    public float snapToNavMeshMaxDistance = 100f; // 建议调到 10~20
     public bool autoResnapIfOffMesh = true;      // 运行时若离网格会尝试重吸附
     public float resnapCooldown = 1.0f;
 

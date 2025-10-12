@@ -104,6 +104,14 @@ public class Health : MonoBehaviour
         damageVignette.color = c;
     }
 
+    public void Heal(int amount)
+    {
+        if (amount <= 0 || currentHealth <= 0) return;
+        currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
+        if (healthSlider) healthSlider.value = currentHealth;
+    }
+
+
     void Die()
     {
         if (isPlayer)
