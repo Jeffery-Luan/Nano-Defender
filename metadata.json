@@ -1,4 +1,7 @@
 {
+  "gameTitle": "Nano Defender",
+  "gameBlurb": "Nano Defender is a 3D first-person shooter and platformer set inside the human body. The player controls a microscopic medical robot designed to eliminate infections by crafting nano-pill projectiles to destroy viruses, bacteria, and rogue immune cells. Each level represents a different organ, featuring unique environments and bosses such as the Alpha Virus in the lungs and the Neural Parasite in the brain. Players must master movement, shooting, and pill crafting to survive and restore the patient’s health. Combining fast-paced action with an educational science theme, Nano Defender offers an engaging experience where biology meets gameplay."
+
   "repoUrl": "https://github.com/feit-comp30019/2025s2-project-2-phx-legends",
   "teamName": "Phx Legends",
   "teamMembers": [
@@ -18,4 +21,5 @@
       "email": "jiashaoc@student.unimelb.edu.au"
     }
   ]
+
 }
