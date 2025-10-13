@@ -21204,7 +21204,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: c4bcebce0039b5c4c93fe6571f7a4f3f, type: 2}
     - target: {fileID: 919132149155446097, guid: 3a5a399bcb43c7b4bb1aaeef07af21ab, type: 3}
       propertyPath: m_Name
-      value: 111(1)
+      value: ground
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 3a5a399bcb43c7b4bb1aaeef07af21ab, type: 3}
       propertyPath: m_StaticEditorFlags
