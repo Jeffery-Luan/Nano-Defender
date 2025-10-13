@@ -2,14 +2,27 @@ using UnityEngine;
 
 public class Billboard : MonoBehaviour
 {
-    private Transform cam;
+    public bool onlyRotateY = true;
 
     void LateUpdate()
     {
-        if (Camera.main != null)
+        var cam = targetCamera ? targetCamera : Camera.main;
+        if (!cam) return;
+
+        if (onlyRotateY)
         {
-            if (cam == null) cam = Camera.main.transform;
-            transform.LookAt(transform.position + cam.forward, cam.up);
+            Vector3 dir = cam.transform.position - transform.position;
+            dir.y = 0f;
+            if (dir.sqrMagnitude > 0.0001f)
+                transform.rotation = Quaternion.LookRotation(-dir.normalized, Vector3.up);
+        }
+        else
+        {
+            // 直接朝向相机
+            transform.rotation = Quaternion.LookRotation(
+                transform.position - cam.transform.position,
+                Vector3.up
+            );
         }
     }
 }

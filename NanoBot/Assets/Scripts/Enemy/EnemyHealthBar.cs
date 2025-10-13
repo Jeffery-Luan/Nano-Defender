@@ -1,44 +1,59 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EnemyHealthBar : MonoBehaviour
 {
-    public Transform target;   // 敌人主体（比如 Enemy 根节点）
-    public Vector3 offset;     // 额外微调
+    [Header("Bindings")]
+    public Health health;         // 拖敌人身上的 Health
+    public Image fill;            // 填充条（Image，Type=Filled，Fill Method=Horizontal）
+    public GameObject root;       // 整个血条根节点（可直接拖本物体）
 
-    private Camera cam;
-    private float targetHeight;
+    [Header("Behavior")]
+    public bool hideWhenFull = true;
+    public float showOnHitSeconds = 2.0f;   // 受击后显示多久
+    float _hideAt = -1f;
 
-    void Start()
+    void Awake()
     {
-        cam = Camera.main;
+        if (!root) root = gameObject;
+        ApplyInstant();
+    }
 
-        if (target == null)
-        {
-            target = transform.parent; // 默认用父对象
-        }
+    void OnEnable()
+    {
+        // 首帧同步一次
+        ApplyInstant();
+    }
 
-        // 自动计算敌人高度（用 Collider）
-        Collider col = target.GetComponent<Collider>();
-        if (col != null)
+    void Update()
+    {
+        if (!health || health.maxHealth <= 0) return;
+
+        // 实时更新（也可订阅事件，简单起见每帧取一次）
+        float ratio = Mathf.Clamp01((float)health.currentHealth / health.maxHealth);
+        if (fill) fill.fillAmount = ratio;
+
+        // 受击显示计时 + 满血隐藏
+        if (hideWhenFull)
         {
-            targetHeight = col.bounds.size.y;
-        }
-        else
-        {
-            targetHeight = 2f; // 没有 Collider 时的默认高度
+            bool full = (health.currentHealth >= health.maxHealth);
+            bool timeExpired = (Time.time >= _hideAt);
+            root.SetActive(!full || !timeExpired);
         }
     }
 
-    void LateUpdate()
+    // 供 Health 在受击/治疗时调用（可选）
+    public void PingShow(float seconds = 2f)
     {
-        if (target == null || cam == null) return;
+        _hideAt = Time.time + seconds;
+        if (root && !root.activeSelf) root.SetActive(true);
+    }
 
-        // 位置 = 敌人位置 + 高度 + 偏移
-        Vector3 worldPos = target.position + new Vector3(0, targetHeight, 0) + offset;
-        transform.position = worldPos;
-
-        // 始终面向相机
-        transform.LookAt(transform.position + cam.transform.rotation * Vector3.forward,
-                         cam.transform.rotation * Vector3.up);
+    public void ApplyInstant()
+    {
+        if (!health || !fill) return;
+        float ratio = Mathf.Clamp01((float)health.currentHealth / health.maxHealth);
+        fill.fillAmount = ratio;
+        if (root) root.SetActive(!(hideWhenFull && ratio >= 0.999f));
     }
 }
