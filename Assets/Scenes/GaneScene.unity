@@ -9924,7 +9924,7 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4848921516249187119, guid: 2c3f87339ab532f48aeabf75567e941a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1646510301}
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 4848921516249187119, guid: 2c3f87339ab532f48aeabf75567e941a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1698710058}
@@ -18588,7 +18588,7 @@ PrefabInstance:
     - target: {fileID: 1741675962826243733, guid: 2c3f87339ab532f48aeabf75567e941a, type: 3}
       propertyPath: 'patrolPoints.Array.data[0]'
       value: 
-      objectReference: {fileID: 1550735712}
+      objectReference: {fileID: 0}
     - target: {fileID: 1741675962826243733, guid: 2c3f87339ab532f48aeabf75567e941a, type: 3}
       propertyPath: 'patrolPoints.Array.data[1]'
       value: 
@@ -18596,7 +18596,7 @@ PrefabInstance:
     - target: {fileID: 1741675962826243733, guid: 2c3f87339ab532f48aeabf75567e941a, type: 3}
       propertyPath: 'patrolPoints.Array.data[2]'
       value: 
-      objectReference: {fileID: 432780031}
+      objectReference: {fileID: 0}
     - target: {fileID: 2428431939567937548, guid: 2c3f87339ab532f48aeabf75567e941a, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -18666,13 +18666,13 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4848921516249187119, guid: 2c3f87339ab532f48aeabf75567e941a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1550735712}
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 4848921516249187119, guid: 2c3f87339ab532f48aeabf75567e941a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1285815404}
     - targetCorrespondingSourceObject: {fileID: 4848921516249187119, guid: 2c3f87339ab532f48aeabf75567e941a, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 432780031}
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 4848921516249187119, guid: 2c3f87339ab532f48aeabf75567e941a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 324719974}
@@ -21776,7 +21776,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1646510301}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: baf28489180d9cf40b190eea934092df, type: 3}
       propertyPath: m_LocalScale.x
