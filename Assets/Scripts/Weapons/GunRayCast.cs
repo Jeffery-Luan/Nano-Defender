@@ -10,7 +10,7 @@ public class GunRayCast : MonoBehaviour
     private LineRenderer lineRenderer;
 
     [Header("Gun Settings")]
-    public float range = 100f;     // 射程
+    public float range = 5000f;     // 射程
     public float damage = 20f;     // 伤害（可以传给敌人）
     public float fireRate = 0.1f;  // 开火间隔
     public float lineDuration = 0.05f; // 弹道显示时间
@@ -55,30 +55,28 @@ public class GunRayCast : MonoBehaviour
 
     void Shoot()
     {
-        // 从屏幕中心发射射线
         Ray ray = fpsCam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
         RaycastHit hit;
-        Vector3 targetPoint;
 
-        if (Physics.Raycast(ray, out hit, range))
+        // 画一条很长的可视化射线（Game 里看不到，但 Scene 视图能看到）
+        Debug.DrawRay(ray.origin, ray.direction * 10000f, Color.cyan, 1f);
+
+        // 关键：Mathf.Infinity + ~0(所有层) + Collide(命中触发器)
+        if (Physics.Raycast(ray, out hit, Mathf.Infinity, ~0, QueryTriggerInteraction.Collide))
         {
-            targetPoint = hit.point;
-            Debug.Log("Hit: " + hit.collider.name);
+            Debug.Log($"Hit: {hit.collider.name} (layer={LayerMask.LayerToName(hit.collider.gameObject.layer)})");
 
-            // 统一使用 Health 脚本
-            Health health = hit.collider.GetComponent<Health>();
-            if (health != null)
-            {
-                health.TakeDamage((int)damage);
-            }
+            var hp = hit.collider.GetComponentInParent<Health>();
+            if (hp != null) hp.TakeDamage((int)damage);
         }
         else
         {
-            targetPoint = ray.origin + ray.direction * range;
+            Debug.Log("Raycast: no hit");
         }
 
-        // 画线：枪口到目标点
-        StartCoroutine(ShowLine(firePoint.position, targetPoint));
+        // 你原来的画线逻辑保持不变
+        StartCoroutine(ShowLine(firePoint.position,
+            ray.origin + ray.direction * (hit.collider ? hit.distance : 50f)));
     }
 
     IEnumerator ShowLine(Vector3 start, Vector3 end)
