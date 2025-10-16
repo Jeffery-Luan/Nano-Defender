@@ -1,3 +1,4 @@
+// Assets\Scripts\Player\DialogueUI.cs
 using System;
 using System.Collections;
 using UnityEngine;

@@ -1,3 +1,4 @@
+// Assets\Scripts\Player\InteractUI.cs
 using UnityEngine;
 
 public class InteractUI : MonoBehaviour

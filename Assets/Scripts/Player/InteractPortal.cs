@@ -1,3 +1,4 @@
+// Assets\Scripts\Player\InteractPortal.cs
 using UnityEngine;
 
 public class InteractPortal : MonoBehaviour

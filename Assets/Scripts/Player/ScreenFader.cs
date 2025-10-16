@@ -1,3 +1,4 @@
+// Assets\Scripts\Player\ScreenFader.cs
 using System.Collections;
 using UnityEngine;
 
