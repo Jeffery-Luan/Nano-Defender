@@ -4,34 +4,24 @@ using UnityEngine.AI;
 public class EnemyAI : MonoBehaviour
 {
     [Header("References")]
-    public Transform player;
+    public Transform player;                  // 拖 PlayerCapsule（或玩家根节点）
+    private NavMeshAgent agent;
 
-    [Header("Ranges & Speeds")]
-    public float detectionRange = 10f;
+    [Header("Movement")]
+    public float detectionRange = 12f;
     public float chaseSpeed = 4f;
     public float patrolSpeed = 2f;
-    public float attackRange = 2f;
-
-    [Header("Attack")]
-    public int attackDamage = 10;
-    public float attackCooldown = 1.5f;
-
-    [Header("Patrol")]
     public Transform[] patrolPoints;
-    public float arriveTolerance = 0.5f;
-
-    [Header("NavMesh Safety")]
-    public float snapToNavMeshMaxDistance = 100f; // 建议调到 10~20
-    public bool autoResnapIfOffMesh = true;      // 运行时若离网格会尝试重吸附
-    public float resnapCooldown = 1.0f;
-
-    private NavMeshAgent agent;
     private int patrolIndex = 0;
-    private float nextAttackTime = 0f;
-    private float nextResnapTime = 0f;
 
-    private enum State { Patrol, Chase, Attack }
-    private State state = State.Patrol;
+    [Header("Melee Attack")]
+    public int attackDamage = 10;
+    public float attackRange = 1.9f;         // 命中半径（建议 1.6~2.2）
+    public float attackCooldown = 1.0f;
+    public LayerMask playerMask;              // 只勾 Player 图层，避免误伤
+    public Vector3 hitCenterOffset = new Vector3(0f, 1.0f, 0f); // 从敌人身上偏移一点（胸口高度）
+
+    private float nextAttackTime = 0f;
 
     void Awake()
     {
@@ -40,201 +30,88 @@ public class EnemyAI : MonoBehaviour
 
     void Start()
     {
-        // 开局吸附
-        TrySnapToNavMesh(snapToNavMeshMaxDistance);
-
-        if (IsAgentUsable())
+        if (agent != null)
         {
-            agent.isStopped = false;
             agent.speed = patrolSpeed;
-            GoToNextPatrol();
+            GoNextPatrol();
         }
     }
 
     void Update()
     {
-        // 若此刻不在网格上，尝试定期重吸附
-        if (!IsAgentUsable())
+        if (!player || !agent) return;
+
+        float dist = Vector3.Distance(transform.position, player.position);
+
+        if (dist <= detectionRange)
         {
-            if (autoResnapIfOffMesh && Time.time >= nextResnapTime)
+            // 追击
+            agent.isStopped = false;
+            agent.speed = chaseSpeed;
+            agent.SetDestination(player.position);
+
+            // 近战攻击（无前摇）
+            if (dist <= attackRange && Time.time >= nextAttackTime)
             {
-                TrySnapToNavMesh(snapToNavMeshMaxDistance);
-                nextResnapTime = Time.time + resnapCooldown;
+                TryMeleeHit();
+                nextAttackTime = Time.time + attackCooldown;
             }
-            return;
         }
-
-        // 玩家引用失效：保持巡逻
-        if (player == null)
-        {
-            state = State.Patrol;
-            SafePatrol();
-            return;
-        }
-
-        float distToPlayer = Vector3.Distance(transform.position, player.position);
-
-        if (distToPlayer <= attackRange)
-            state = State.Attack;
-        else if (distToPlayer <= detectionRange)
-            state = State.Chase;
         else
-            state = State.Patrol;
-
-        switch (state)
         {
-            case State.Patrol: SafePatrol(); break;
-            case State.Chase:  SafeChase();  break;
-            case State.Attack: SafeAttack(); break;
+            // 简单巡逻
+            agent.speed = patrolSpeed;
+            PatrolTick();
         }
     }
 
-    // ---------------------------
-    // 状态行为（安全写法）
-    // ---------------------------
-    void SafePatrol()
+    void TryMeleeHit()
     {
-        if (!IsAgentUsable()) return;
+        // 在敌人身前/身上一个球形范围内找玩家的碰撞体（不依赖玩家的 CharacterController 碰撞）
+        Vector3 center = transform.position + hitCenterOffset;
+        Collider[] hits = Physics.OverlapSphere(center, attackRange, playerMask, QueryTriggerInteraction.Collide);
 
-        agent.isStopped = false;
-        agent.speed = patrolSpeed;
-
-        float dist;
-        if (!agent.pathPending && TryGetRemainingDistance(out dist))
+        bool didHit = false;
+        for (int i = 0; i < hits.Length; i++)
         {
-            if (dist < arriveTolerance)
-                GoToNextPatrol();
-        }
-        else if (!agent.hasPath) // 启动时或路径丢失时，重新下一个点
-        {
-            GoToNextPatrol();
-        }
-    }
-
-    void SafeChase()
-    {
-        if (!IsAgentUsable()) return;
-
-        agent.isStopped = false;
-        agent.speed = chaseSpeed;
-
-        // 距离变化显著或每帧都可以设置；为稳妥先每帧设置
-        TrySetDestination(player.position);
-    }
-
-    void SafeAttack()
-    {
-        if (!IsAgentUsable()) return;
-
-        agent.isStopped = true;
-
-        // 面向玩家
-        Vector3 lookDir = (player.position - transform.position);
-        lookDir.y = 0f;
-        if (lookDir.sqrMagnitude > 0.0001f)
-            transform.rotation = Quaternion.LookRotation(lookDir.normalized);
-
-        if (Time.time >= nextAttackTime)
-        {
-            var playerHealth = player.GetComponent<Health>();
-            if (playerHealth != null)
+            // 从命中的碰撞体向上找 Health（玩家通常把 Health 挂在根节点/父物体）
+            var hp = hits[i].GetComponentInParent<Health>();
+            if (hp != null && hp.isPlayer)  // 只对玩家生效，避免误伤自己/同伴
             {
-                playerHealth.TakeDamage(attackDamage);
+                hp.TakeDamage(attackDamage);
+                didHit = true;
+                break; // 只打一次
             }
-            nextAttackTime = Time.time + attackCooldown;
         }
+
+        // 调试用：确认是否命中
+        // Debug.Log(didHit ? "Melee hit player" : "Melee no hit");
     }
 
-    void GoToNextPatrol()
+    // --- 巡逻（保留简单逻辑） ---
+    void PatrolTick()
     {
-        if (!IsAgentUsable()) return;
         if (patrolPoints == null || patrolPoints.Length == 0) return;
 
-        // 确保目标点在NavMesh上，避免SetDestination失败
-        int attempts = 0;
-        while (attempts < patrolPoints.Length)
-        {
-            Vector3 target = patrolPoints[patrolIndex].position;
-            if (TrySetDestination(target)) break;
+        if (!agent.pathPending && agent.remainingDistance <= 0.3f)
+            GoNextPatrol();
+    }
 
-            patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
-            attempts++;
-        }
-
+    void GoNextPatrol()
+    {
+        if (patrolPoints == null || patrolPoints.Length == 0) return;
+        agent.isStopped = false;
+        agent.SetDestination(patrolPoints[patrolIndex].position);
         patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
     }
 
-    // ---------------------------
-    // NavMesh 安全工具
-    // ---------------------------
-    bool IsAgentUsable()
-    {
-        if (agent == null) return false;
-        if (!agent.isActiveAndEnabled) return false;
-#if UNITY_2021_2_OR_NEWER
-        if (!agent.isOnNavMesh) return false;
-#endif
-        return true;
-    }
-
-    bool TryGetRemainingDistance(out float distance)
-    {
-        distance = Mathf.Infinity;
-
-        if (!IsAgentUsable()) return false;
-        if (agent.pathPending) return false;
-        if (!agent.hasPath) return false;
-        if (agent.pathStatus == NavMeshPathStatus.PathInvalid) return false;
-
-        distance = agent.remainingDistance;
-        return true;
-    }
-
-    bool TrySetDestination(Vector3 target)
-    {
-        if (!IsAgentUsable()) return false;
-        return agent.SetDestination(target);
-    }
-
-    bool TrySnapToNavMesh(float maxDistance)
-    {
-        if (agent == null) return false;
-
-        NavMeshHit hit;
-        if (NavMesh.SamplePosition(transform.position, out hit, maxDistance, NavMesh.AllAreas))
-        {
-            agent.Warp(hit.position);
-            return true;
-        }
-        else
-        {
-            // 失败先禁用Agent，避免外部误用
-            if (agent.enabled) agent.enabled = false;
-            Debug.LogWarning($"{name}: Not on NavMesh and cannot snap within {maxDistance}m. NavMeshAgent disabled.");
-            return false;
-        }
-    }
-
 #if UNITY_EDITOR
+    // 可视化近战命中范围（编辑器里选中敌人可见）
     void OnDrawGizmosSelected()
     {
-        // 画检测/攻击半径与巡逻点
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, detectionRange);
         Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, attackRange);
-
-        if (patrolPoints != null)
-        {
-            Gizmos.color = Color.cyan;
-            for (int i = 0; i < patrolPoints.Length; i++)
-            {
-                if (!patrolPoints[i]) continue;
-                Gizmos.DrawWireSphere(patrolPoints[i].position, 0.3f);
-                if (i + 1 < patrolPoints.Length && patrolPoints[i + 1])
-                    Gizmos.DrawLine(patrolPoints[i].position, patrolPoints[i + 1].position);
-            }
-        }
+        Vector3 center = transform.position + hitCenterOffset;
+        Gizmos.DrawWireSphere(center, attackRange);
     }
 #endif
 }
