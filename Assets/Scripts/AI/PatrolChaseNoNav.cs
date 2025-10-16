@@ -6,6 +6,7 @@ using System.Collections;
 public class PatrolChaseNoNav : MonoBehaviour
 {
     public Transform player;
+
     [Header("Patrol")]
     public Transform[] patrolPoints;
     public float patrolSpeed = 2.2f;
@@ -31,6 +32,21 @@ public class PatrolChaseNoNav : MonoBehaviour
     [Header("Ground")]
     public float stickToGroundForce = 20f;   // 贴地力，避免下坡漂浮
     public LayerMask groundMask;
+
+    // -------------------- Attack（新增） --------------------
+    [Header("Attack")]
+    public int attackDamage = 10;            // 近战伤害
+    public float attackRange = 1.9f;         // 命中半径（建议 1.6~2.2）
+    public float attackCooldown = 1.0f;      // 攻击冷却
+    public Vector3 hitCenterOffset = new Vector3(0f, 1.0f, 0f); // 命中球心相对敌人位置（胸口高度）
+    public LayerMask playerMask;             // 只勾“Player”图层，避免误伤
+
+    float nextAttackTime = 0f;
+
+    [Header("Hit SFX")]
+    public AudioClip hurtClip;          // 受击音效
+    public float hurtVolume = 1f;       // 音量(0-1)
+    // -----------------------------------------------------
 
     enum State { Patrol, Chase }
     State state = State.Patrol;
@@ -85,6 +101,13 @@ public class PatrolChaseNoNav : MonoBehaviour
             Vector3 toP = (player.position - transform.position); toP.y = 0;
             desiredDir = toP.sqrMagnitude > 0.01f ? toP.normalized : Vector3.zero;
             speed = chaseSpeed;
+
+            // 追逐阶段尝试攻击（无前摇/无音效）
+            if (distToPlayer <= attackRange && Time.time >= nextAttackTime)
+            {
+                TryMeleeHit();
+                nextAttackTime = Time.time + attackCooldown;
+            }
         }
 
         // 3) 避障：前/侧探测，叠加转向
@@ -105,6 +128,52 @@ public class PatrolChaseNoNav : MonoBehaviour
             rb.AddForce(-Physics.gravity + Vector3.down * stickToGroundForce, ForceMode.Acceleration);
         }
     }
+
+    // 近战命中：用 OverlapSphere 找玩家 → 调 Health.TakeDamage()
+    void TryMeleeHit()
+    {
+        if (!player) return;
+
+        Vector3 center = transform.position + hitCenterOffset;
+
+        // 不再强依赖 LayerMask 命中；先取所有碰撞体，再按组件过滤，避免“玩家没设到 Player 层”导致打不中
+        Collider[] hits = Physics.OverlapSphere(center, attackRange, ~0, QueryTriggerInteraction.Collide);
+
+        for (int i = 0; i < hits.Length; i++)
+        {
+            // 从碰撞体向上找 Health（适配把 Health 掛在父物体的情况）
+            var hp = hits[i].GetComponentInParent<Health>();
+            if (hp == null) continue;
+
+            // 允许两种判定方式：Health.isPlayer==true 或 物体/根物体带 "Player" 标签
+            bool isPlayerObj =
+                (hp.isPlayer) ||
+                hits[i].CompareTag("Player") ||
+                hits[i].transform.root.CompareTag("Player");
+
+            if (!isPlayerObj) continue;
+
+            // 造成伤害
+            hp.TakeDamage(attackDamage);
+
+            // —— 播放受击音效 ——
+            // 优先：用敌人身上的 AudioSource 播一次（无需玩家有 AudioSource）
+            if (TryGetComponent<AudioSource>(out var enemyAudio))
+            {
+                if (hurtClip != null) enemyAudio.PlayOneShot(hurtClip, hurtVolume);
+                else if (enemyAudio.clip != null) enemyAudio.Play();   // 你已把 Hurt 绑到 AudioSource.clip
+                else AudioSource.PlayClipAtPoint(hurtClip, player.position, hurtVolume);
+            }
+            else
+            {
+                // 兜底：全局在玩家位置播
+                if (hurtClip != null) AudioSource.PlayClipAtPoint(hurtClip, player.position, hurtVolume);
+            }
+
+            break; // 本次攻击只打一次
+        }
+    }
+
 
     bool PlayerInSight()
     {
@@ -164,8 +233,8 @@ public class PatrolChaseNoNav : MonoBehaviour
         // 视野圆/角
         Gizmos.color = new Color(1, 0.6f, 0, 0.25f);
         UnityEditor.Handles.color = Gizmos.color;
-        UnityEditor.Handles.DrawSolidArc(transform.position, Vector3.up, 
-            Quaternion.Euler(0, -fovAngle*0.5f, 0) * transform.forward, fovAngle, detectionRange);
+        UnityEditor.Handles.DrawSolidArc(transform.position, Vector3.up,
+            Quaternion.Euler(0, -fovAngle * 0.5f, 0) * transform.forward, fovAngle, detectionRange);
 
         // 巡逻线
         if (patrolPoints != null && patrolPoints.Length > 1)
@@ -173,11 +242,16 @@ public class PatrolChaseNoNav : MonoBehaviour
             Gizmos.color = Color.cyan;
             for (int i = 0; i < patrolPoints.Length; i++)
             {
-                var a = patrolPoints[i].position; var b = patrolPoints[(i+1)%patrolPoints.Length].position;
+                var a = patrolPoints[i].position; var b = patrolPoints[(i + 1) % patrolPoints.Length].position;
                 Gizmos.DrawLine(a, b);
                 Gizmos.DrawSphere(patrolPoints[i].position, 0.1f);
             }
         }
+
+        // 近战命中范围（新增）
+        Gizmos.color = Color.red;
+        Vector3 center = transform.position + hitCenterOffset;
+        Gizmos.DrawWireSphere(center, attackRange);
     }
 #endif
 }
