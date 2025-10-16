@@ -10,20 +10,6 @@ public class Bullet : MonoBehaviour
         Destroy(gameObject, lifetime);
     }
 
-/*
-    void OnCollisionEnter(Collision collision)
-    {
-        Health health = collision.gameObject.GetComponent<Health>();
-        if (health != null)
-        {
-            health.TakeDamage(damage);
-        }
-
-        Destroy(gameObject);
-    }
-    */
-
-
     void OnCollisionEnter(Collision collision)
     {
         var health = collision.collider.GetComponentInParent<Health>();
