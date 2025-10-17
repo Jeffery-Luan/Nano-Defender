@@ -609,9 +609,9 @@ MonoBehaviour:
   patrolSpeed: 2.2
   arriveTolerance: 0
   waitAtPoint: 1
-  chaseSpeed: 4.2
-  detectionRange: 14
-  loseRange: 20
+  chaseSpeed: 25
+  detectionRange: 30
+  loseRange: 39
   fovAngle: 120
   eyeHeight: 1.6
   obstructionMask:
