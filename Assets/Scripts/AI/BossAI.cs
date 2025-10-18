@@ -9,6 +9,7 @@ public class BossAI : MonoBehaviour
     [Header("References")]
     public Transform player;
     private Rigidbody rb;
+    private Health selfHealth; // ← 缓存自己，避免 AOE 打到自己
 
     [Header("General")]
     public float detectionRange = 16f;
@@ -31,7 +32,7 @@ public class BossAI : MonoBehaviour
     public int   smashDamage = 30;
 
     [Header("Layers")]
-    public LayerMask damageMask = ~0;
+    public LayerMask damageMask = ~0; // 建议只勾 Player 层
 
     [Header("Debug")]
     public bool drawGizmos = true;
@@ -46,6 +47,8 @@ public class BossAI : MonoBehaviour
     {
         rb = GetComponent<Rigidbody>();
         rb.interpolation = RigidbodyInterpolation.Interpolate;
+
+        selfHealth = GetComponent<Health>(); // ← 拿到自己的 Health
 
         if (player == null)
         {
@@ -137,7 +140,7 @@ public class BossAI : MonoBehaviour
             yield return null;
         }
 
-        // 落地AOE（在当前位置结算，对命中的玩家会触发其 Health 的受击音+红屏）
+        // 落地AOE（只对玩家生效 & 排除自己）
         DoAOEDamage(transform.position + Vector3.up * 0.6f, smashAOERadius, smashDamage);
 
         // 回原位
@@ -230,8 +233,11 @@ public class BossAI : MonoBehaviour
         {
             var h = cols[i].GetComponentInParent<Health>();
             if (h == null) continue;
-            h.TakeDamage(damage);   // ← 这里会触发玩家的受击音效+红屏（Health.cs里实现）
-            break;                  // 单人玩家场景可留；多玩家去掉
+            if (h == selfHealth) continue; // ← 排除自己
+            if (!h.isPlayer) continue;     // ← 只伤玩家（如果以后要 PVE 互伤，移除此行）
+
+            h.TakeDamage(damage);
+            break; // 单人玩家，命中一个就够了
         }
     }
 
