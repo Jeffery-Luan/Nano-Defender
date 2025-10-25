@@ -7,6 +7,7 @@ public class UIManager : MonoBehaviour
     public GameObject startPanel;
     public GameObject pausePanel;
     public GameObject gameOverPanel;
+
     [Header("Pause Settings")]
     public KeyCode pauseKey = KeyCode.Escape;   // 默认 ESC
     public KeyCode testPauseKey = KeyCode.Equals; // 测试用的 "="
@@ -43,6 +44,23 @@ public class UIManager : MonoBehaviour
         Cursor.visible = false;
     }
 
+    // ✅ 新增函数：进入教程关卡
+    public void StartTutorial()
+    {
+        Time.timeScale = 1f;
+
+        // 如果玩家控制脚本存在，禁用防止残留输入
+        if (playerController != null)
+            playerController.enabled = false;
+
+        // 加载教程场景
+        SceneManager.LoadScene("Tutorial");   // 教程场景名与 Build Settings 一致
+
+        // 解锁鼠标，方便教程场景控制 UI
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
     public void PauseGame()
     {
         pausePanel.SetActive(true);
@@ -65,7 +83,7 @@ public class UIManager : MonoBehaviour
 
     public void RestartGame()
     {
-        Time.timeScale = 0f; // 场景重载后进入菜单状态
+        Time.timeScale = 0f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 
         Cursor.lockState = CursorLockMode.None;
@@ -91,15 +109,9 @@ public class UIManager : MonoBehaviour
 
     void Update()
     {
-        if (Input.anyKeyDown)
-        {
-            Debug.Log("Pressed: " + Event.current);
-        }
-
-        if ((Input.GetKeyDown(pauseKey) || Input.GetKeyDown(testPauseKey)) 
+        if ((Input.GetKeyDown(pauseKey) || Input.GetKeyDown(testPauseKey))
             && !startPanel.activeSelf && !gameOverPanel.activeSelf)
         {
-            Debug.Log("Pause Key Pressed");
             if (!isPaused) PauseGame();
             else ResumeGame();
         }
