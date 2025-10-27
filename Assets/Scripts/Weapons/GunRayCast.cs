@@ -23,6 +23,7 @@ public class GunRayCast : MonoBehaviour
     [Range(0.8f, 1.2f)] public float pitchRandomness = 0.1f; // 随机音调变化（自然感）
 
     private float nextFireTime = 0f;
+    private float baseFireRate;
 
     void Start()
     {
@@ -30,6 +31,8 @@ public class GunRayCast : MonoBehaviour
         audioSource = GetComponent<AudioSource>(); // ✅ 获取音频组件
         lineRenderer.positionCount = 2;
         lineRenderer.enabled = false;
+
+        baseFireRate = fireRate;   // 记录原始射速
 
         // 线宽
         lineRenderer.startWidth = 0.02f;
@@ -101,5 +104,17 @@ public class GunRayCast : MonoBehaviour
         yield return new WaitForSeconds(lineDuration);
 
         lineRenderer.enabled = false;
+    }
+
+    // 新增：永久修改射速（保护下限，避免过小导致近似连发）
+    public void SetFireRate(float newRate)
+    {
+        fireRate = Mathf.Max(0.01f, newRate);
+    }
+
+    // （可选）恢复原始射速
+    public void ResetFireRate()
+    {
+        fireRate = baseFireRate;
     }
 }

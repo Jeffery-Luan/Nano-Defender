@@ -27,8 +27,12 @@ public class InteractionTrigger : MonoBehaviour
     public string nextSceneName;                  
 
     [Header("可选：转场淡入淡出")]
-    public ScreenFader fader;                     
+    public ScreenFader fader;
     public float fadeDuration = 0.35f;
+    
+    [Header("可选：射速修改（永久）")]
+    public bool changeFireRate = false;
+    public float newFireRate = 6f;
 
     [Header("UI 提示")]
     public InteractUI interactUI;                 
@@ -103,6 +107,19 @@ public class InteractionTrigger : MonoBehaviour
                 yield return StartCoroutine(SafeTeleport(player, teleportTarget.position, teleportTarget.rotation));
             }
         }
+
+        // DoSequence() 的最后（切关前/或切关逻辑之外）加：
+        if (changeFireRate)
+        {
+            var player = FindPlayer();
+            if (player)
+            {
+                var gun = player.GetComponentInChildren<GunRayCast>();
+                if (gun) gun.SetFireRate(newFireRate);
+            }
+        }
+
+        
 
         // 4) 切关
         if (!string.IsNullOrEmpty(nextSceneName))
