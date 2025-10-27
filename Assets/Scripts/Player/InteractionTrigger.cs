@@ -108,16 +108,21 @@ public class InteractionTrigger : MonoBehaviour
             }
         }
 
-        // DoSequence() 的最后（切关前/或切关逻辑之外）加：
+        // Change FireRate Buff 5 sec
         if (changeFireRate)
         {
             var player = FindPlayer();
             if (player)
             {
                 var gun = player.GetComponentInChildren<GunRayCast>();
-                if (gun) gun.SetFireRate(newFireRate);
+                if (gun)
+                {
+                    float duration = 5f;  // Buff 持续 5 秒
+                    gun.ApplyFireRateBuff(newFireRate, duration);
+                }
             }
         }
+
 
         
 

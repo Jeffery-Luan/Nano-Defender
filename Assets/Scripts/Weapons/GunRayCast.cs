@@ -117,4 +117,24 @@ public class GunRayCast : MonoBehaviour
     {
         fireRate = baseFireRate;
     }
+
+    // 新增：限时射速 Buff
+    public void ApplyFireRateBuff(float newRate, float duration)
+    {
+        StopAllCoroutines(); // 取消可能的旧 Buff
+        StartCoroutine(FireRateBuffRoutine(newRate, duration));
+    }
+
+    private IEnumerator FireRateBuffRoutine(float newRate, float duration)
+    {
+        float originalRate = fireRate;
+        fireRate = Mathf.Max(0.01f, newRate);
+        Debug.Log($"[GunRayCast] Fire rate boosted to {fireRate} for {duration} seconds!");
+
+        yield return new WaitForSeconds(duration);
+
+        fireRate = originalRate;
+        Debug.Log($"[GunRayCast] Fire rate restored to {fireRate}");
+    }
+
 }
