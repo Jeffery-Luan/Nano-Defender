@@ -29847,7 +29847,7 @@ MonoBehaviour:
   fader: {fileID: 0}
   fadeDuration: 0.35
   changeFireRate: 1
-  newFireRate: 0.06
+  newFireRate: 0.08
   interactUI: {fileID: 411677993}
 --- !u!135 &894685002
 SphereCollider:
@@ -30755,7 +30755,7 @@ MonoBehaviour:
   fader: {fileID: 0}
   fadeDuration: 0.35
   changeFireRate: 1
-  newFireRate: 0.06
+  newFireRate: 0.09
   interactUI: {fileID: 411677993}
 --- !u!135 &951211687
 SphereCollider:
@@ -44095,7 +44095,7 @@ MonoBehaviour:
   fader: {fileID: 0}
   fadeDuration: 0.35
   changeFireRate: 1
-  newFireRate: 0.06
+  newFireRate: 0.08
   interactUI: {fileID: 411677993}
 --- !u!135 &1216165842
 SphereCollider:
@@ -53604,7 +53604,7 @@ MonoBehaviour:
   fader: {fileID: 0}
   fadeDuration: 0.35
   changeFireRate: 1
-  newFireRate: 0.06
+  newFireRate: 0.08
   interactUI: {fileID: 411677993}
 --- !u!135 &1529158262
 SphereCollider:
@@ -59356,7 +59356,7 @@ MonoBehaviour:
   fader: {fileID: 0}
   fadeDuration: 0.35
   changeFireRate: 1
-  newFireRate: 0.06
+  newFireRate: 0.08
   interactUI: {fileID: 411677993}
 --- !u!135 &1595541659
 SphereCollider:
@@ -66805,13 +66805,15 @@ MonoBehaviour:
   dialogueLines:
   - Take this energy core...
   - "It\u2019ll boost your firing speed..."
+  - And go to the top of the mountain to find my caption...
+  - It's lit!
   healAmount: 0
   teleportTarget: {fileID: 0}
   nextSceneName: 
   fader: {fileID: 0}
   fadeDuration: 0.35
   changeFireRate: 1
-  newFireRate: 0.06
+  newFireRate: 0.08
   interactUI: {fileID: 411677993}
 --- !u!135 &1789994546
 SphereCollider:
