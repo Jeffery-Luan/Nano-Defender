@@ -6093,6 +6093,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 55053934}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &63721798 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+  m_PrefabInstance: {fileID: 2070367689}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &68337381
 GameObject:
   m_ObjectHideFlags: 0
@@ -6404,7 +6409,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1529158262}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1529158261}
   m_SourcePrefab: {fileID: 100100000, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
 --- !u!1 &88633637 stripped
 GameObject:
@@ -14871,6 +14882,135 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0dd3cefa69d30db448bb35b3d8270eb9, type: 3}
   m_PrefabInstance: {fileID: 410425441}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &411677992
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 411677998}
+  - component: {fileID: 411677997}
+  - component: {fileID: 411677996}
+  - component: {fileID: 411677995}
+  - component: {fileID: 411677994}
+  - component: {fileID: 411677993}
+  m_Layer: 5
+  m_Name: InteractCanvas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &411677993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411677992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fbe27dcb12c42e40bfb978718559b07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  group: {fileID: 411677994}
+--- !u!225 &411677994
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411677992}
+  m_Enabled: 1
+  m_Alpha: 0
+  m_Interactable: 1
+  m_BlocksRaycasts: 0
+  m_IgnoreParentGroups: 0
+--- !u!114 &411677995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411677992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &411677996
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411677992}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_UiScaleMode: 0
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 800, y: 600}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!223 &411677997
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411677992}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!224 &411677998
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 411677992}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1697504106}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
 --- !u!4 &416303244 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0dd3cefa69d30db448bb35b3d8270eb9, type: 3}
@@ -29480,6 +29620,61 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0dd3cefa69d30db448bb35b3d8270eb9, type: 3}
   m_PrefabInstance: {fileID: 889203504}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &894684998 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+  m_PrefabInstance: {fileID: 1291674114}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &894685001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 894684998}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4e47aa6d30a1947929f6b82d03dad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  promptText: Press E to interact
+  interactKey: 101
+  useOnce: 1
+  timeline: {fileID: 0}
+  dialogueUI: {fileID: 1537777758}
+  dialogueLines:
+  - "sy...syn...\u27DF\u0377\u0489\u25A3\u2699\u2026 \U0001D571\u2026e\u035Drr0r\u2026
+    m\u035Fy\u035D \u0360d\u035Ea\u0358t\u0361a\u0338..."
+  - ITsssss Liiit!!
+  healAmount: 0
+  teleportTarget: {fileID: 0}
+  nextSceneName: 
+  fader: {fileID: 0}
+  fadeDuration: 0.35
+  changeFireRate: 1
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
+--- !u!135 &894685002
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 894684998}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.025102412
+  m_Center: {x: -0.0035008157, y: -0.012717586, z: 0.0023049663}
 --- !u!1001 &904062587
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -30338,6 +30533,56 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
   m_PrefabInstance: {fileID: 2070367689}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &951211686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 63721798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4e47aa6d30a1947929f6b82d03dad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  promptText: Press E to interact
+  interactKey: 101
+  useOnce: 1
+  timeline: {fileID: 0}
+  dialogueUI: {fileID: 1537777758}
+  dialogueLines:
+  - Take this energy core...
+  - "It\u2019ll boost your firing speed!"
+  - It's lit!
+  healAmount: 0
+  teleportTarget: {fileID: 0}
+  nextSceneName: 
+  fader: {fileID: 0}
+  fadeDuration: 0.35
+  changeFireRate: 1
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
+--- !u!135 &951211687
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 63721798}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.025102412
+  m_Center: {x: -0.0035008157, y: -0.012717586, z: 0.0023049663}
 --- !u!4 &956280122 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0dd3cefa69d30db448bb35b3d8270eb9, type: 3}
@@ -35422,6 +35667,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 972622247}
   m_CullTransparentMesh: 1
+--- !u!1 &981607985 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+  m_PrefabInstance: {fileID: 1216165837}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &983574500
 GameObject:
   m_ObjectHideFlags: 0
@@ -36414,6 +36664,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 750867974}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1061874327 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+  m_PrefabInstance: {fileID: 1789994541}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1064383728
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -37239,7 +37494,9 @@ MonoBehaviour:
   nextSceneName: Level-2
   fader: {fileID: 0}
   fadeDuration: 0.35
-  interactUI: {fileID: 0}
+  changeFireRate: 0
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
 --- !u!4 &1110764938 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0dd3cefa69d30db448bb35b3d8270eb9, type: 3}
@@ -38329,14 +38586,21 @@ MonoBehaviour:
   interactKey: 101
   useOnce: 1
   timeline: {fileID: 0}
-  dialogueUI: {fileID: 0}
-  dialogueLines: []
+  dialogueUI: {fileID: 1537777758}
+  dialogueLines:
+  - You finally made it...
+  - I wanna fight by your side, but... cough... cough...
+  - Take this...
+  - "it\u2019s a medkit I haven\u2019t used up yet..."
+  - I hope it helps you... cough...
   healAmount: 10
   teleportTarget: {fileID: 0}
   nextSceneName: 
   fader: {fileID: 0}
   fadeDuration: 0.35
-  interactUI: {fileID: 0}
+  changeFireRate: 0
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
 --- !u!54 &1187739670
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -43409,7 +43673,9 @@ MonoBehaviour:
   nextSceneName: 
   fader: {fileID: 0}
   fadeDuration: 0.35
-  interactUI: {fileID: 0}
+  changeFireRate: 0
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
 --- !u!135 &1214590224
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -43498,13 +43764,73 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1216165842}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1216165841}
   m_SourcePrefab: {fileID: 100100000, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
 --- !u!4 &1216165838 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
   m_PrefabInstance: {fileID: 1216165837}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1216165841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981607985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4e47aa6d30a1947929f6b82d03dad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  promptText: Press E to interact
+  interactKey: 101
+  useOnce: 1
+  timeline: {fileID: 0}
+  dialogueUI: {fileID: 1537777758}
+  dialogueLines:
+  - You...
+  - You little rascal!
+  - "I didn\u2019t expect you to be this strong!"
+  - Impressive... truly impressive!
+  - Here, take this!
+  - "Go and finish the mission we couldn\u2019t complete!"
+  - It's lit!
+  healAmount: 0
+  teleportTarget: {fileID: 0}
+  nextSceneName: 
+  fader: {fileID: 0}
+  fadeDuration: 0.35
+  changeFireRate: 1
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
+--- !u!135 &1216165842
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981607985}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.025102412
+  m_Center: {x: -0.0035008157, y: -0.012717586, z: 0.0023049663}
 --- !u!1001 &1235005456
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -43608,12 +43934,17 @@ MonoBehaviour:
   dialogueLines:
   - "We need to head to the heart and take down the big boss. That thing\u2019s the
     reason everyone\u2019s getting sick."
+  - "Some of my allies are still on the ground. The viruses hit them hard, but you
+    can interact with them \u2014 they\u2019ll grant you different buffs."
+  - Go for it, my friend!
   healAmount: 0
   teleportTarget: {fileID: 0}
   nextSceneName: 
   fader: {fileID: 0}
   fadeDuration: 0.35
-  interactUI: {fileID: 0}
+  changeFireRate: 0
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
 --- !u!65 &1235005459
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -44177,7 +44508,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 894685002}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 894685001}
   m_SourcePrefab: {fileID: 100100000, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
 --- !u!1001 &1294244361
 PrefabInstance:
@@ -45830,7 +46167,9 @@ MonoBehaviour:
   nextSceneName: 
   fader: {fileID: 0}
   fadeDuration: 0.35
-  interactUI: {fileID: 0}
+  changeFireRate: 0
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
 --- !u!135 &1392374320
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -52882,7 +53221,9 @@ MonoBehaviour:
   nextSceneName: 
   fader: {fileID: 0}
   fadeDuration: 0.35
-  interactUI: {fileID: 0}
+  changeFireRate: 0
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
 --- !u!135 &1528588908
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -52931,6 +53272,66 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1 &1529158258 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+  m_PrefabInstance: {fileID: 83558961}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1529158261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529158258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4e47aa6d30a1947929f6b82d03dad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  promptText: Press E to interact
+  interactKey: 101
+  useOnce: 1
+  timeline: {fileID: 0}
+  dialogueUI: {fileID: 1537777758}
+  dialogueLines:
+  - You did it, my broski~
+  - "I can\u2019t believe it..."
+  - You actually found me here in the Lung Forest!
+  - "The visibility\u2019s terrible out here..."
+  - I thought no one would ever reach me...
+  - "You\u2019ve got good eyes, broski..."
+  - "Take this, you\u2019ll need it ahead..."
+  - It's lit!
+  healAmount: 0
+  teleportTarget: {fileID: 0}
+  nextSceneName: 
+  fader: {fileID: 0}
+  fadeDuration: 0.35
+  changeFireRate: 1
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
+--- !u!135 &1529158262
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529158258}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.025102412
+  m_Center: {x: -0.0035008157, y: -0.012717586, z: 0.0023049663}
 --- !u!4 &1537715082 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 181883767303665012, guid: 3e10525cb0ede4742b05f103e3a547a3, type: 3}
@@ -57804,7 +58205,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   group: {fileID: 1537777759}
   text: {fileID: 1469713804}
-  typeSpeed: 0
+  typeSpeed: 0.02
+  advanceKey: 101
 --- !u!225 &1537777759
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -58623,6 +59025,65 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1595541655 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+  m_PrefabInstance: {fileID: 1657714848}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1595541658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595541655}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4e47aa6d30a1947929f6b82d03dad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  promptText: Press E to interact
+  interactKey: 101
+  useOnce: 1
+  timeline: {fileID: 0}
+  dialogueUI: {fileID: 1537777758}
+  dialogueLines:
+  - "You\u2019ve made it this far..."
+  - impressive...
+  - "but the big one ahead won\u2019t go down easily..."
+  - Take the last of my energy...
+  - "it\u2019ll boost your firing speed... use it wisely..."
+  - Go... finish what we started... make every shot count...
+  - ITS LIT!
+  healAmount: 0
+  teleportTarget: {fileID: 0}
+  nextSceneName: 
+  fader: {fileID: 0}
+  fadeDuration: 0.35
+  changeFireRate: 1
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
+--- !u!135 &1595541659
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1595541655}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.025102412
+  m_Center: {x: -0.0035008157, y: -0.012717586, z: 0.0023049663}
 --- !u!1 &1596214169
 GameObject:
   m_ObjectHideFlags: 0
@@ -64025,7 +64486,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1595541659}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1595541658}
   m_SourcePrefab: {fileID: 100100000, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
 --- !u!4 &1661003967 stripped
 Transform:
@@ -64055,7 +64522,9 @@ MonoBehaviour:
   nextSceneName: Level-2
   fader: {fileID: 0}
   fadeDuration: 0.35
-  interactUI: {fileID: 0}
+  changeFireRate: 0
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
 --- !u!135 &1661003977
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -64574,6 +65043,142 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0dd3cefa69d30db448bb35b3d8270eb9, type: 3}
   m_PrefabInstance: {fileID: 1696665238}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1697504105
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1697504106}
+  - component: {fileID: 1697504108}
+  - component: {fileID: 1697504107}
+  m_Layer: 5
+  m_Name: InteractText
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1697504106
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697504105}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 411677998}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0}
+  m_AnchorMax: {x: 0.5, y: 0}
+  m_AnchoredPosition: {x: 0, y: 200}
+  m_SizeDelta: {x: 400, y: 50}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1697504107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697504105}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_text: Press E to Interact
+  m_isRightToLeft: 0
+  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontSharedMaterials: []
+  m_fontMaterial: {fileID: 0}
+  m_fontMaterials: []
+  m_fontColor32:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_enableVertexGradient: 0
+  m_colorMode: 3
+  m_fontColorGradient:
+    topLeft: {r: 1, g: 1, b: 1, a: 1}
+    topRight: {r: 1, g: 1, b: 1, a: 1}
+    bottomLeft: {r: 1, g: 1, b: 1, a: 1}
+    bottomRight: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColorGradientPreset: {fileID: 0}
+  m_spriteAsset: {fileID: 0}
+  m_tintAllSprites: 0
+  m_StyleSheet: {fileID: 0}
+  m_TextStyleHashCode: -1183493901
+  m_overrideHtmlColors: 0
+  m_faceColor:
+    serializedVersion: 2
+    rgba: 4294967295
+  m_fontSize: 36
+  m_fontSizeBase: 36
+  m_fontWeight: 400
+  m_enableAutoSizing: 0
+  m_fontSizeMin: 18
+  m_fontSizeMax: 72
+  m_fontStyle: 0
+  m_HorizontalAlignment: 1
+  m_VerticalAlignment: 256
+  m_textAlignment: 65535
+  m_characterSpacing: 0
+  m_wordSpacing: 0
+  m_lineSpacing: 0
+  m_lineSpacingMax: 0
+  m_paragraphSpacing: 0
+  m_charWidthMaxAdj: 0
+  m_TextWrappingMode: 1
+  m_wordWrappingRatios: 0.4
+  m_overflowMode: 0
+  m_linkedTextComponent: {fileID: 0}
+  parentLinkedComponent: {fileID: 0}
+  m_enableKerning: 0
+  m_ActiveFontFeatures: 6e72656b
+  m_enableExtraPadding: 0
+  checkPaddingRequired: 0
+  m_isRichText: 1
+  m_EmojiFallbackSupport: 1
+  m_parseCtrlCharacters: 1
+  m_isOrthographic: 1
+  m_isCullingEnabled: 0
+  m_horizontalMapping: 0
+  m_verticalMapping: 0
+  m_uvLineOffset: 0
+  m_geometrySortingOrder: 0
+  m_IsTextObjectScaleStatic: 0
+  m_VertexBufferAutoSizeReduction: 0
+  m_useMaxVisibleDescender: 1
+  m_pageToDisplay: 1
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_isUsingLegacyAnimationComponent: 0
+  m_isVolumetricText: 0
+  m_hasFontAssetChanged: 0
+  m_baseMaterial: {fileID: 0}
+  m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!222 &1697504108
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1697504105}
+  m_CullTransparentMesh: 1
 --- !u!4 &1701533105 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0dd3cefa69d30db448bb35b3d8270eb9, type: 3}
@@ -65146,7 +65751,9 @@ MonoBehaviour:
   nextSceneName: 
   fader: {fileID: 0}
   fadeDuration: 0.35
-  interactUI: {fileID: 0}
+  changeFireRate: 0
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
 --- !u!65 &1758959001
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -65775,13 +66382,68 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1789994546}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1789994545}
   m_SourcePrefab: {fileID: 100100000, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
 --- !u!4 &1789994542 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
   m_PrefabInstance: {fileID: 1789994541}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1789994545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1061874327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e4e47aa6d30a1947929f6b82d03dad7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  promptText: Press E to interact
+  interactKey: 101
+  useOnce: 1
+  timeline: {fileID: 0}
+  dialogueUI: {fileID: 1537777758}
+  dialogueLines:
+  - Take this energy core...
+  - "It\u2019ll boost your firing speed..."
+  healAmount: 0
+  teleportTarget: {fileID: 0}
+  nextSceneName: 
+  fader: {fileID: 0}
+  fadeDuration: 0.35
+  changeFireRate: 1
+  newFireRate: 0.06
+  interactUI: {fileID: 411677993}
+--- !u!135 &1789994546
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1061874327}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 0.025102412
+  m_Center: {x: -0.0035008157, y: -0.012717586, z: 0.0023049663}
 --- !u!1001 &1791888892
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -74573,7 +75235,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 951211687}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 951211686}
   m_SourcePrefab: {fileID: 100100000, guid: 9cdf80cb21bfc4948aef68e08bde641d, type: 3}
 --- !u!1 &2097494465
 GameObject:
@@ -75466,3 +76134,4 @@ SceneRoots:
   - {fileID: 1269770642}
   - {fileID: 1405046950}
   - {fileID: 1033899244}
+  - {fileID: 411677998}
