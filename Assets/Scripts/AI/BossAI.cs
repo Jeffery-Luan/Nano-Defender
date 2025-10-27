@@ -1,4 +1,4 @@
-// AI\BossAI.cs
+// Assets/Scripts/AI/BossAI.cs
 using System.Collections;
 using UnityEngine;
 
@@ -9,7 +9,9 @@ public class BossAI : MonoBehaviour
     [Header("References")]
     public Transform player;
     private Rigidbody rb;
-    private Health selfHealth; // ← 缓存自己，避免 AOE 打到自己
+    private Health selfHealth; // 用于排除自身 AOE
+    private Collider bossCol;
+    private Collider playerCol;
 
     [Header("General")]
     public float detectionRange = 16f;
@@ -26,17 +28,28 @@ public class BossAI : MonoBehaviour
     public bool facePlayerWhileReturning = true;
 
     [Header("Jump Smash（跳砸 -> 落地AOE -> 回原位）")]
-    public float apexHeight = 3.0f;
-    public float jumpCooldown = 5.0f;
-    public float smashAOERadius = 3.5f;
-    public int   smashDamage = 30;
+    public float apexHeight = 3.0f;      // 抛物线顶点相对起点/目标的高度增量
+    public float jumpCooldown = 5.0f;    // 技能冷却
+    public float smashAOERadius = 3.5f;  // 落地伤害半径
+    public int   smashDamage = 30;       // 落地伤害
+    [Tooltip("落地点相对玩家向后的偏移（正数=落在玩家前方）")]
+    public float landingOffset = 2.5f;
 
     [Header("Layers")]
-    public LayerMask damageMask = ~0; // 建议只勾 Player 层
+    [Tooltip("被 AOE 命中的层。建议只勾 Player 层。")]
+    public LayerMask damageMask = ~0;
+
+    [Header("Hit SFX（玩家被打时的音效，由 Boss 播）")]
+    public AudioSource sfxSource;                 // 可为空；为空则用 PlayClipAtPoint
+    public AudioClip playerHurtClip;
+    [Range(0f, 1f)] public float playerHurtVolume = 1f;
+    public float playerHurtSfxCooldown = 0.35f;
+    private float _lastHurtSfxTime = -999f;
 
     [Header("Debug")]
     public bool drawGizmos = true;
 
+    // 内部状态
     private Vector3 homePos;
     private Quaternion homeRot;
     private float nextJumpTime = 0f;
@@ -48,13 +61,16 @@ public class BossAI : MonoBehaviour
         rb = GetComponent<Rigidbody>();
         rb.interpolation = RigidbodyInterpolation.Interpolate;
 
-        selfHealth = GetComponent<Health>(); // ← 拿到自己的 Health
+        bossCol = GetComponent<Collider>();
+        selfHealth = GetComponent<Health>();
 
         if (player == null)
         {
             var go = GameObject.FindGameObjectWithTag("Player");
             if (go) player = go.transform;
         }
+        if (player) playerCol = player.GetComponentInChildren<Collider>();
+
         homePos = transform.position;
         homeRot = transform.rotation;
     }
@@ -63,7 +79,7 @@ public class BossAI : MonoBehaviour
     {
         if (busy) return;
 
-        // 空闲时钉在原位（不追）
+        // 空闲：钉在出生点
         if (stayAtHomeWhenIdle)
         {
             rb.linearVelocity = Vector3.zero;
@@ -75,32 +91,24 @@ public class BossAI : MonoBehaviour
                 rb.MoveRotation(homeRot);
         }
 
-        if (player == null) return;
+        if (!player) return;
         if ((player.position - homePos).sqrMagnitude > detectionRange * detectionRange) return;
 
-        // 在范围内且当前不在攻击/返回：持续面向玩家（不移动）
+        // 面向玩家（非攻击/非返回中）
         if (facePlayerWhenInRange && !busy && !isReturning)
-        {
             FaceTowards(player.position);
-        }
 
-        // 只有跳砸：冷却好了就放
+        // 冷却好了就跳砸
         if (Time.time >= nextJumpTime)
-        {
             StartCoroutine(DoJumpSmash());
-        }
     }
 
     void LateUpdate()
     {
-        if (isReturning && faceHomeWhileReturning)
-        {
-            rb.angularVelocity = Vector3.zero;
-            rb.MoveRotation(Quaternion.RotateTowards(rb.rotation, homeRot, faceTurnSpeed * Time.deltaTime));
-        }
+        
     }
 
-    // ============ 跳砸 ============
+    // ================== 跳砸主流程 ==================
     private IEnumerator DoJumpSmash()
     {
         busy = true;
@@ -110,29 +118,36 @@ public class BossAI : MonoBehaviour
         Quaternion originRot = homeRot;
 
         if (player) yield return StartCoroutine(FaceTarget(player.position, 0.12f));
-        if (player == null) { busy = false; yield break; }
+        if (!player) { busy = false; yield break; }
 
-        // 锁定落点（起跳瞬间）
-        Vector3 target = player.position;
-        if (Physics.Raycast(target + Vector3.up * 5f, Vector3.down, out var hitInfo, 20f, ~0, QueryTriggerInteraction.Ignore))
-            target = hitInfo.point;
+        // 1) 计算落点：玩家前方 landingOffset 米
+        Vector3 dir = player.position - transform.position;
+        dir.y = 0f;
+        dir = dir.sqrMagnitude > 0.0001f ? dir.normalized : transform.forward;
+        Vector3 target = player.position - dir * Mathf.Max(0f, landingOffset);
 
-        // 弹道解算
+        // 射线修正到地面
+        if (Physics.Raycast(target + Vector3.up * 5f, Vector3.down, out var downHit, 20f, ~0, QueryTriggerInteraction.Ignore))
+            target = downHit.point;
+
+        // 2) 计算抛物线初速度
         if (!TryComputeBallisticVelocity(transform.position, target, apexHeight, out var v0))
-        {
             v0 = (target - transform.position).normalized * 8f + Vector3.up * 6f;
-        }
 
+        // 3) 飞行期间忽略与玩家的碰撞（避免穿模/挤飞）
+        TogglePlayerCollision(false);
+
+        // 起跳
         rb.linearVelocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         rb.AddForce(v0, ForceMode.VelocityChange);
 
-        // 等落地
+        // 4) 等待落地
         bool landed = false;
         float maxAir = 4f, airT = 0f;
         while (!landed && airT < maxAir)
         {
-            if (Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, out var hit, 0.25f, ~0, QueryTriggerInteraction.Ignore))
+            if (Physics.Raycast(transform.position + Vector3.up * 0.1f, Vector3.down, out var hit, 0.35f, ~0, QueryTriggerInteraction.Ignore))
             {
                 if (rb.linearVelocity.y <= 0.05f) landed = true;
             }
@@ -140,16 +155,19 @@ public class BossAI : MonoBehaviour
             yield return null;
         }
 
-        // 落地AOE（只对玩家生效 & 排除自己）
+        // 5) 落地 AOE（只对玩家生效 & 排除自己），并在命中时播放玩家受击音
         DoAOEDamage(transform.position + Vector3.up * 0.6f, smashAOERadius, smashDamage);
 
-        // 回原位
+        // 6) 恢复与玩家的物理碰撞
+        TogglePlayerCollision(true);
+
+        // 7) 回原位
         yield return StartCoroutine(ReturnHome(origin, originRot));
 
         busy = false;
     }
 
-    // ============ 回原位 ============
+    // ================== 回原位 ==================
     private IEnumerator ReturnHome(Vector3 pos, Quaternion rot)
     {
         isReturning = true;
@@ -176,7 +194,6 @@ public class BossAI : MonoBehaviour
             Vector3 next = Vector3.Lerp(start, pos, p);
             rb.MovePosition(next);
 
-            // 回原位途中：优先盯玩家；否则看配置是否面向 homeRot
             if (facePlayerWhileReturning && player != null)
             {
                 Vector3 dir = player.position - transform.position; dir.y = 0f;
@@ -203,7 +220,7 @@ public class BossAI : MonoBehaviour
         isReturning = false;
     }
 
-    // ============ 工具函数 ============
+    // ================== 实用函数 ==================
     private IEnumerator FaceTarget(Vector3 worldPos, float time)
     {
         float t = 0f;
@@ -233,12 +250,37 @@ public class BossAI : MonoBehaviour
         {
             var h = cols[i].GetComponentInParent<Health>();
             if (h == null) continue;
-            if (h == selfHealth) continue; // ← 排除自己
-            if (!h.isPlayer) continue;     // ← 只伤玩家（如果以后要 PVE 互伤，移除此行）
+            if (h == selfHealth) continue;   // 排除自己
+            if (!h.isPlayer) continue;       // 只打玩家（若以后要 PVE 互伤，移除此行）
 
             h.TakeDamage(damage);
+
+            // 命中玩家 → 播放受击音效（不依赖 Health）
+            PlayPlayerHurtSfx(cols[i].transform.position);
+
             break; // 单人玩家，命中一个就够了
         }
+    }
+
+    private void PlayPlayerHurtSfx(Vector3 atPosition)
+    {
+        if (!playerHurtClip) return;
+        if (Time.time - _lastHurtSfxTime < playerHurtSfxCooldown) return;
+
+        if (sfxSource)
+            sfxSource.PlayOneShot(playerHurtClip, playerHurtVolume);
+        else
+            AudioSource.PlayClipAtPoint(playerHurtClip, atPosition, playerHurtVolume);
+
+        _lastHurtSfxTime = Time.time;
+    }
+
+    private void TogglePlayerCollision(bool enable)
+    {
+        if (!bossCol) bossCol = GetComponent<Collider>();
+        if (!playerCol && player) playerCol = player.GetComponentInChildren<Collider>();
+        if (bossCol && playerCol)
+            Physics.IgnoreCollision(bossCol, playerCol, !enable);
     }
 
     // 计算从 start 以抛物线在达到 apexHeight 后落到 target 的初速度
