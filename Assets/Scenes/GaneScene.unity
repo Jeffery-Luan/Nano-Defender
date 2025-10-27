@@ -43666,8 +43666,14 @@ MonoBehaviour:
   interactKey: 101
   useOnce: 1
   timeline: {fileID: 0}
-  dialogueUI: {fileID: 0}
-  dialogueLines: []
+  dialogueUI: {fileID: 1537777758}
+  dialogueLines:
+  - Hey there, my friend!
+  - "I\u2019ve got something special for you..."
+  - "It\u2019ll make you feel alive again, hahaha!"
+  - Go on, take it!
+  - "You\u2019ll need the energy where you\u2019re headed!"
+  - Pain is just data!
   healAmount: 10
   teleportTarget: {fileID: 0}
   nextSceneName: 
@@ -43932,11 +43938,12 @@ MonoBehaviour:
   timeline: {fileID: 0}
   dialogueUI: {fileID: 1537777758}
   dialogueLines:
-  - "We need to head to the heart and take down the big boss. That thing\u2019s the
-    reason everyone\u2019s getting sick."
-  - "Some of my allies are still on the ground. The viruses hit them hard, but you
-    can interact with them \u2014 they\u2019ll grant you different buffs."
-  - Go for it, my friend!
+  - We need to head to the heart and take down the mastermind...
+  - "That thing\u2019s the reason everyone\u2019s getting sick..."
+  - Some of my allies are still on the ground...
+  - The viruses hit them hard...
+  - "But you can interact with them \u2014 they\u2019ll grant you different buffs!"
+  - Good luck, soldier.
   healAmount: 0
   teleportTarget: {fileID: 0}
   nextSceneName: 
@@ -46160,8 +46167,12 @@ MonoBehaviour:
   timeline: {fileID: 0}
   dialogueUI: {fileID: 1537777758}
   dialogueLines:
-  - Save us! You need to go halfway up the mountain, where you'll see a robot that
-    will teleport you to the boss. Beat him up!
+  - Save us...
+  - You need to go halfway up the mountain...
+  - Where you'll see my Captain...
+  - He'll teleport you to somewhere...
+  - You need to go halfway up the mountain...
+  - gogogo!
   healAmount: 0
   teleportTarget: {fileID: 0}
   nextSceneName: 
@@ -53214,8 +53225,11 @@ MonoBehaviour:
   timeline: {fileID: 0}
   dialogueUI: {fileID: 1537777758}
   dialogueLines:
-  - "Please... go to the tower and find my teammate. He\u2019ll tell you... what
-    to do next."
+  - Please...
+  - Go to the tower and find my teammate...
+  - "He\u2019ll tell you... what to do next."
+  - "He\u2019ll tell you... what to do next."
+  - Pain is just data!
   healAmount: 10
   teleportTarget: {fileID: 0}
   nextSceneName: 
@@ -64515,8 +64529,12 @@ MonoBehaviour:
   interactKey: 101
   useOnce: 1
   timeline: {fileID: 0}
-  dialogueUI: {fileID: 0}
-  dialogueLines: []
+  dialogueUI: {fileID: 1537777758}
+  dialogueLines:
+  - You little rascal...
+  - "You\u2019ve done well."
+  - "I\u2019ll be sending you to the Lung Forest next."
+  - Go on, make me proud.
   healAmount: 0
   teleportTarget: {fileID: 602625538}
   nextSceneName: Level-2
@@ -65744,8 +65762,13 @@ MonoBehaviour:
   interactKey: 101
   useOnce: 1
   timeline: {fileID: 0}
-  dialogueUI: {fileID: 0}
-  dialogueLines: []
+  dialogueUI: {fileID: 1537777758}
+  dialogueLines:
+  - "Looks like you\u2019ve got the hang of it..."
+  - You handle yourself well.
+  - "I\u2019ll send you straight to the mastermind..."
+  - The root of this plague.
+  - Go, my child. Bring this to an end.
   healAmount: 0
   teleportTarget: {fileID: 1365239757}
   nextSceneName: 
@@ -65773,8 +65796,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.0030972888, y: 0.003192289, z: 0.002905832}
-  m_Center: {x: 0, y: 0.00009620433, z: 0.000047076544}
+  m_Size: {x: 0.009983838, y: 0.009057193, z: 0.009597909}
+  m_Center: {x: 0, y: -0.00057455874, z: 0.00071405264}
 --- !u!4 &1762017992 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 0dd3cefa69d30db448bb35b3d8270eb9, type: 3}
