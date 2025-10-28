@@ -80,7 +80,7 @@ public class UIManager : MonoBehaviour
 
         if (rb)
         {
-            rb.linearVelocity = Vector3.zero;        // ← 修正：不是 linearVelocity
+            rb.linearVelocity = Vector3.zero;
             rb.angularVelocity = Vector3.zero;
         }
 
@@ -90,6 +90,62 @@ public class UIManager : MonoBehaviour
         if (cc) cc.enabled = true;
 
         // 4) 锁定鼠标/恢复游玩
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible   = false;
+    }
+
+    // 放在 UIManager 类内部，和 StartTutorial 同级位置
+
+    // 通用：先清零再传送到 target
+    void TeleportZeroThenTo(Transform target)
+    {
+        if (!player || !target) return;
+
+        // 统一拿玩家根
+        var t = player.transform;
+        while (t.parent != null) t = t.parent;
+
+        var cc = t.GetComponent<CharacterController>();
+        var rb = t.GetComponent<Rigidbody>();
+
+        if (cc) cc.enabled = false;
+        if (rb) rb.isKinematic = true;
+
+        // —— 先“清零” —— //
+        t.position = Vector3.zero;
+        t.rotation = Quaternion.identity;
+    #if ENABLE_INPUT_SYSTEM || true
+        if (rb)
+        {
+            rb.linearVelocity  = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
+        }
+    #endif
+
+        // —— 再传送到目标 —— //
+        t.SetPositionAndRotation(target.position, target.rotation);
+
+        if (rb) rb.isKinematic = false;
+        if (cc) cc.enabled = true;
+    }
+
+    // 教程结束：回到主地图出生点（同场景）
+    public void ReturnFromTutorial()
+    {
+        // 关掉一切 UI 遮挡 & 解除暂停
+        if (startPanel)   startPanel.SetActive(false);
+        if (pausePanel)   pausePanel.SetActive(false);
+        if (gameOverPanel) gameOverPanel.SetActive(false);
+        isPaused = false;
+        Time.timeScale = 1f;
+
+        // 允许玩家控制
+        if (playerController) playerController.enabled = true;
+
+        // 先清零再传送到主地图出生点
+        TeleportZeroThenTo(gameSpawn);
+
+        // 锁鼠标恢复游玩
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible   = false;
     }

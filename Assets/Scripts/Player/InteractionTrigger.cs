@@ -145,23 +145,36 @@ public class InteractionTrigger : MonoBehaviour
 
     IEnumerator SafeTeleport(Transform player, Vector3 pos, Quaternion rot)
     {
+        // 统一传送根节点，避免父子层级偏移
+        while (player.parent != null) player = player.parent;
+
         var cc = player.GetComponent<CharacterController>();
+        var rb = player.GetComponent<Rigidbody>();
+
+        // 淡出
+        if (fader) yield return fader.FadeOut(fadeDuration);
+
         if (cc)
         {
             cc.enabled = false;
-            if (fader) yield return fader.FadeOut(fadeDuration);
             player.SetPositionAndRotation(pos, rot);
             cc.enabled = true;
-            if (fader) yield return fader.FadeIn(fadeDuration);
+        }
+        else if (rb)
+        {
+            rb.isKinematic = true;               // 避免瞬间碰撞反弹
+            rb.position = pos;
+            rb.rotation = rot;
+            rb.linearVelocity = Vector3.zero;
+            rb.isKinematic = false;
         }
         else
         {
-            var rb = player.GetComponent<Rigidbody>();
-            if (fader) yield return fader.FadeOut(fadeDuration);
-            if (rb) rb.position = pos; else player.position = pos;
-            player.rotation = rot;
-            if (rb) rb.linearVelocity = Vector3.zero;
-            if (fader) yield return fader.FadeIn(fadeDuration);
+            player.SetPositionAndRotation(pos, rot);
         }
+
+        // 淡入
+        if (fader) yield return fader.FadeIn(fadeDuration);
     }
+
 }
