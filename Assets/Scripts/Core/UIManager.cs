@@ -7,10 +7,16 @@ public class UIManager : MonoBehaviour
     public GameObject startPanel;
     public GameObject pausePanel;
     public GameObject gameOverPanel;
+    public GameObject pauseMenu; // 在 Inspector 拖入你的暂停菜单 Canvas
 
     [Header("Pause Settings")]
     public KeyCode pauseKey = KeyCode.Escape;   // 默认 ESC
     public KeyCode testPauseKey = KeyCode.Equals; // 测试用的 "="
+
+    [Header("Teleport targets")]
+    [SerializeField] Transform tutorialSpawn;   // 拖一个空物体：TutorialSpawn
+    [SerializeField] Transform gameSpawn;       // 需要返回大地图时用
+    [SerializeField] GameObject player;         // 玩家对象/预制体实例
 
     [Header("Player Control Script")]
     public MonoBehaviour playerController; // 拖你的玩家控制脚本 (如 FPSController)
@@ -34,6 +40,7 @@ public class UIManager : MonoBehaviour
 
     public void StartGame()
     {
+        Debug.Log("StartGame clicked");
         startPanel.SetActive(false);
         Time.timeScale = 1f;
 
@@ -47,22 +54,50 @@ public class UIManager : MonoBehaviour
     // ✅ 新增函数：进入教程关卡
     public void StartTutorial()
     {
+        Debug.Log("StartTutorial clicked");
+
+        // 1) 关掉所有会挡鼠标/点击的面板
+        if (startPanel) startPanel.SetActive(false);
+        if (pausePanel) pausePanel.SetActive(false);
+        if (gameOverPanel) gameOverPanel.SetActive(false);
+        isPaused = false;            // 确保内部状态同步
+
+        // 2) 允许玩家控制
+        if (playerController != null) playerController.enabled = true;
+
+        // 3) 传送（先归零再到目标）
         Time.timeScale = 1f;
 
-        // 如果玩家控制脚本存在，禁用防止残留输入
-        if (playerController != null)
-            playerController.enabled = false;
+        var t  = player.transform;
+        var cc = player.GetComponent<CharacterController>();
+        var rb = player.GetComponent<Rigidbody>();
 
-        // 加载教程场景
-        SceneManager.LoadScene("Tutorial");   // 教程场景名与 Build Settings 一致
+        if (cc) cc.enabled = false;
+        if (rb) rb.isKinematic = true;
 
-        // 解锁鼠标，方便教程场景控制 UI
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        t.position = Vector3.zero;
+        t.rotation = Quaternion.identity;
+
+        if (rb)
+        {
+            rb.linearVelocity = Vector3.zero;        // ← 修正：不是 linearVelocity
+            rb.angularVelocity = Vector3.zero;
+        }
+
+        t.SetPositionAndRotation(tutorialSpawn.position, tutorialSpawn.rotation);
+
+        if (rb) rb.isKinematic = false;
+        if (cc) cc.enabled = true;
+
+        // 4) 锁定鼠标/恢复游玩
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible   = false;
     }
+
 
     public void PauseGame()
     {
+        Debug.Log("PauseGame clicked");
         pausePanel.SetActive(true);
         Time.timeScale = 0f;
         isPaused = true;
@@ -73,6 +108,7 @@ public class UIManager : MonoBehaviour
 
     public void ResumeGame()
     {
+        Debug.Log("ResumeGame clicked");
         pausePanel.SetActive(false);
         Time.timeScale = 1f;
         isPaused = false;
@@ -83,6 +119,7 @@ public class UIManager : MonoBehaviour
 
     public void RestartGame()
     {
+        Debug.Log("RestartGame clicked");
         Time.timeScale = 0f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
 
@@ -92,11 +129,13 @@ public class UIManager : MonoBehaviour
 
     public void QuitGame()
     {
+        Debug.Log("QuitGame clicked");
         Application.Quit();
     }
 
     public void GameOver()
     {
+        Debug.Log("GameOver triggered");
         gameOverPanel.SetActive(true);
         Time.timeScale = 0f;
 
@@ -105,6 +144,12 @@ public class UIManager : MonoBehaviour
 
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+    }
+
+    void ClosePauseMenu()
+    {
+        if (pauseMenu)
+            pauseMenu.SetActive(false);
     }
 
     void Update()
