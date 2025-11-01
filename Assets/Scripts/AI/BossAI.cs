@@ -18,6 +18,12 @@ public class BossAI : MonoBehaviour
     public float faceTurnSpeed = 720f;
     public bool stayAtHomeWhenIdle = true;
 
+    [Header("Initial Aggro (仅首次识别触发)")]
+    public bool enableInitialWindup = true;  // 打开则在首次识别玩家时进行一次性前摇
+    public float initialWindupSeconds = 5f;  // 前摇时长（仅第一次）
+    private bool initialWindupDone = false;  // 是否已经完成过一次前摇
+    private bool initialWindupRunning = false;
+
     [Header("Return To Home (回原位)")]
     public bool returnInstantly = false;
     public float returnSpeed = 7f;
@@ -94,6 +100,13 @@ public class BossAI : MonoBehaviour
         if (!player) return;
         if ((player.position - homePos).sqrMagnitude > detectionRange * detectionRange) return;
 
+        // —— 首次识别玩家 → 一次性前摇 ——
+        if (enableInitialWindup && !initialWindupDone && !initialWindupRunning)
+        {
+            StartCoroutine(DoInitialWindup());
+            return; // 前摇期间不做其它
+        }
+
         // 面向玩家（非攻击/非返回中）
         if (facePlayerWhenInRange && !busy && !isReturning)
             FaceTowards(player.position);
@@ -105,7 +118,43 @@ public class BossAI : MonoBehaviour
 
     void LateUpdate()
     {
-        
+        // 目前无
+    }
+
+    // ================== 首次前摇 ==================
+    private IEnumerator DoInitialWindup()
+    {
+        initialWindupRunning = true;
+        busy = true;
+
+        // 可选：略微推后第一次技能，避免前摇结束瞬间秒放
+        nextJumpTime = Mathf.Max(nextJumpTime, Time.time + 0.25f);
+
+        float t = 0f;
+        while (t < initialWindupSeconds)
+        {
+            if (player)
+                FaceTowards(player.position);
+
+            // 保持在出生点的“钉住”手感
+            if (stayAtHomeWhenIdle)
+            {
+                rb.linearVelocity = Vector3.zero;
+                rb.angularVelocity = Vector3.zero;
+
+                if ((transform.position - homePos).sqrMagnitude > 0.0004f)
+                    rb.MovePosition(homePos);
+                if (Quaternion.Angle(transform.rotation, homeRot) > 0.2f)
+                    rb.MoveRotation(homeRot);
+            }
+
+            t += Time.deltaTime;
+            yield return null;
+        }
+
+        initialWindupDone = true;
+        initialWindupRunning = false;
+        busy = false;
     }
 
     // ================== 跳砸主流程 ==================
