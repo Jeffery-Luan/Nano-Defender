@@ -32,6 +32,7 @@ public class Health : MonoBehaviour
     UIManager ui;
     float _vignetteAlpha = 0f;
     float _lastHurtSfxTime = -999f;
+    public System.Action OnDeath;
 
     void Awake()
     {
@@ -120,6 +121,10 @@ public class Health : MonoBehaviour
         // ✅ 死亡音效（玩家或敌人）
         if (audioSource && deathClip)
             audioSource.PlayOneShot(deathClip);
+        
+        
+        OnDeath?.Invoke();  // 先触发所有监听者（比如Boss）
+        Destroy(gameObject); // 再销毁
 
         if (isPlayer)
         {

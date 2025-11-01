@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class UIManager : MonoBehaviour
 {
@@ -8,6 +9,8 @@ public class UIManager : MonoBehaviour
     public GameObject pausePanel;
     public GameObject gameOverPanel;
     public GameObject pauseMenu; // 在 Inspector 拖入你的暂停菜单 Canvas
+    public GameObject victoryPanel;
+    public CanvasGroup fadeOverlay;
 
     [Header("Pause Settings")]
     public KeyCode pauseKey = KeyCode.Escape;   // 默认 ESC
@@ -28,6 +31,7 @@ public class UIManager : MonoBehaviour
         startPanel.SetActive(true);
         pausePanel.SetActive(false);
         gameOverPanel.SetActive(false);
+        if (victoryPanel) victoryPanel.SetActive(false);
 
         Time.timeScale = 0f;
 
@@ -207,6 +211,17 @@ public class UIManager : MonoBehaviour
         if (pauseMenu)
             pauseMenu.SetActive(false);
     }
+
+    public void Victory()
+    {
+        if (victoryPanel) victoryPanel.SetActive(true);
+        Time.timeScale = 0f;
+        if (playerController) playerController.enabled = false;
+
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
 
     void Update()
     {
