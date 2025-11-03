@@ -106,6 +106,10 @@ I was also responsible for scene organization and prefab management, preparing t
 
 Finally, I participated in the visual design of the menu background and took charge of implementing the overall UI layout and integration in Unity.
 
+Yujian Wang — Personal Contribution
+
+I was mainly responsible for the map design of the earliest main levels of the game. I completed the modeling of the ground, the design of the village, the design of the heart, and the particle effects of the initial blood lake (but in the end, it was changed to a shader effect). I also designed the background story, the design of the lung-leaf forest, and its models (all the models in this project were found and imported by me). I updated the GDD, coordinated the work of team members (setting timelines for each person), conducted post-production testing (finding bugs, etc.) and tested the game, and also searched for test personnel.I also created the earliest concept diagram to help the team members better understand what we should produce.The main menu, pause and end icons were also provided by me.
+
 ## References and External Resources
 
 TODO - see specification for details
