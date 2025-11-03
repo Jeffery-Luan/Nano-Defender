@@ -93,8 +93,8 @@ public class InteractionTrigger : MonoBehaviour
             var playerTf = FindPlayer();
             if (playerTf != null)
             {
-                var hp = playerTf.GetComponent<Health>();   // ★ 使用 Health
-                if (hp != null) hp.Heal(healAmount);        // ★ 调用 Heal（下一步会添加）
+                var hp = playerTf.GetComponent<Health>();
+                if (hp != null) hp.Heal(healAmount);
             }
         }
 
