@@ -18,7 +18,7 @@ public class InteractionTrigger : MonoBehaviour
     [TextArea] public string[] dialogueLines;     
 
     [Header("可选：回血")]
-    public int healAmount = 0;                    // ★ 改为 int
+    public int healAmount = 0;
 
     [Header("可选：同场景传送")]
     public Transform teleportTarget;              
