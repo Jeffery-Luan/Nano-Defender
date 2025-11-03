@@ -22,7 +22,7 @@ The player will take on the role of a member of the nanobot army and conduct exp
 
 #### Core Concept:
 
-A 3D First-Person-Shooting(FPS) game platformer where the player controls a microscopic medical robot travelling inside the human body. The robot Search for same robot in order to receive responses and enhance ammunition to fight viruses.
+A 3D First-Person-Shooting(FPS) game where the player controls a microscopic medical robot travelling inside the human body. The robot Search for same robot in order to receive responses and enhance ammunition to fight viruses.
 
 ## Genre:
 
@@ -77,8 +77,9 @@ The injured robot: injuredbot - The comrades of the Nano Army were injured and u
 | Action                | Default Key
 | --------              | --------
 | Move left/righT       | A/D
+| Move for/backward     | w/s
 | Jump                  | Space
-| Shoot pill            | J/Left Click
+| Shoot pill            | left ctrl/Left Click
 | RUN                   | Shift
 
 #### Progression:
@@ -94,13 +95,24 @@ In each level, there will be a surface-type building. At the capsule landing poi
 ![forestoflungs3](image/forestoflungs3.png)
 ![heartland](image/heartland.png)
 
+tutorial -> blood lake -> lighthouse village -> lung forest -> heart boss
+
 #### Gameplay Mechanics:
 
 - Combat: The player is shooting at the virus that is on patrol. If the player is within the virus's patrol range, the virus will collide with the player. If the virus hits the player, the player will lose health.
 
+- The logic of the enemy's attack:
+Standard viruses: 
+It will detect players within a certain radius from its location. If it detects a player, it will follow the player. Players can try to escape. If the player goes beyond the radius within which the virus is pursuing them, the virus will stop chasing them. The virus will stop.
+Candy Monster:
+At the beginning, the boss will pause for five seconds to allow the player to complete the dialogue and obtain the buff that increases the shooting speed. Then the boss will detect the players within the radius and apply the armor upgrade to them. The boss will rush towards the player at high speed. If the player is hit by the boss, they will lose health. After the collision is completed, the boss will return to its original position and prepare for the next collision.
+
+
 - collect: The player searches for their allies scattered across the map to learn the details and receive responses and benefits.
 
-- Health system: The player's health system has 10 points and can withstand 10 attacks.Each time you recover health from an ally, you will regain a small amount of health points
+- Health system: The player's health system has 10 points and can withstand 10 attacks.Each time you recover health from an ally, you will regain a small amount ( 1/10) of health points
+                 When the enemy's health bar is completely depleted, the enemy will disappear (die)
+                
 
 ## Art and Audio
 
@@ -146,9 +158,9 @@ The cartoon style is semi-realistic, with glowing viruses and organs featuring o
 ### Menus:
 
 - Start 
-![Start](image/Start.png)
+![Start](image/start.png)
 - Pause 
-![Paused](image/Paused.png)
+![Paused](image/paused.png)
 - win
 ![end](image/end.png)
 ## Tools
