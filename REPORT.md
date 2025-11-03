@@ -92,7 +92,19 @@ TODO - see specification for details
 
 ## Summary of Contributions
 
-TODO - see specification for details
+Adam Chen — Personal Contribution
+
+I was primarily responsible for the entire scripting and system implementation of our game project. I developed all the core gameplay and management scripts, including the FPS controller, health and damage system, enemy and enemy AI behavior, weapon system, UIManager, BGMManager, and all spawning and teleportation logic.
+
+I implemented the first-person shooting mechanics, health system, background music playback and transitions, scene teleportation, robot interaction, and the tutorial transfer logic. These formed the foundation of the overall gameplay experience and system flow.
+
+I independently designed and built the entire tutorial map, including the layout, interactive prompts, player spawn points, trigger events, and the return mechanism to the main map. I also participated in designing and adjusting the main map, particularly the teleportation points that connect different areas.
+
+I handled all aspects of the sound system, from sourcing to implementation, including gunfire sounds, damage feedback, background music transitions, and victory music. In addition, I created all the in-game menus, such as the start menu, pause menu, tutorial menu, and hit-effect screen, and implemented all button interaction logic.
+
+I was also responsible for scene organization and prefab management, preparing the enemy and ally bot prefabs used throughout the game. Furthermore, I handled the WebGL build process and deployment, ensuring the project could be successfully built and played in a web environment.
+
+Finally, I participated in the visual design of the menu background and took charge of implementing the overall UI layout and integration in Unity.
 
 ## References and External Resources
 
