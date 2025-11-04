@@ -178,8 +178,144 @@ Through a mix of interviews and observational walkthroughs, we gained valuable i
 
 ## Shaders and Special Effects
 
-TODO
+### Overview
 
+We created two custom Cg/HLSL shaders scripts LakeDistort and VirusBioGreen_Unlit, and a particle system LungForest Spores. All of them are designed to provide a vivid and alive world in the Nano-Defender, while also offloading some visual processing from the CPU to the GPU. These shaders are used in different parts of the game: LakeDistort gives the inner body fluids a dynamic breathing surface, VirusBioGreen_Unlit makes virus entities glow and pulse like living organisms, and Lung Forest Spores simulated a polluted lung.
+
+---
+
+### Shader 1 — LakeDistort
+
+**File:** [`Assets/Shaders/LakeDistort.shader`](./Assets/Shaders/LakeDistort.shader)  
+**Used in:** Inner-body lakes and liquid surfaces  
+
+
+![LakeDistort Shader Preview](./image/bloodlake.png)  
+*A ripple and glow effect applied on the body fluid surface.*
+
+This shader creates a **soft water-like distortion** that makes the liquid areas feel more reactive and alive. It distorts UV coordinates using a sine wave combined with time, simulating gentle ripples. The shader also adds a glowing pulse effect to make the surface shimmer as if it’s full of microscopic energy.
+
+---
+
+#### Technique
+
+**Vertex Stage:** Standard vertex transformation using (`UnityObjectToClipPos`).
+
+**Fragment Stage:** Applies sinusoidal UV distortion:
+
+float w = sin((i.uv.x + _Time.y * _Speed) * 10) * 0.02;
+float2 uv = i.uv + float2(w, w) * _Distort;
+
+Then multiplies by a tint color and adds a time-based emission pulse using:
+
+float pulse = abs(sin(_Time.y * 1.5));
+col.rgb += col.rgb * _Emission * pulse * 0.5;
+
+---
+
+#### Parameters and Usage
+
+_Speed controls wave speed
+
+_Distort changes distortion strength
+
+_Emission and _Alpha adjust glow and transparency
+
+These properties are tuned in the material editor, and can be adjusted dynamically through C# if we want to sync with gameplay states (e.g. boss phases or player damage).
+
+---
+
+#### Result
+
+The shader makes static textures move and glow smoothly without using animated textures or extra CPU logic. It gives the player the sense that the environment itself is real and alive, which fits our microscopic world theme.
+
+### Shader 2 — VirusBioGreen_Unlit
+
+**File:** [`Assets/Shaders/VirusBioGreen_Unlit.shader`](./Assets/Shaders/VirusBioGreen_Unlit.shader)  
+**Used in:** Virus enemies
+
+![VirusBioGreen Shader Preview](./image/enemy4.png)  
+
+This shader focuses on biological glowing veins and pulsing lights, inspired by bioluminescent cells. It uses triplanar mapping to project a tileable vein texture on any surface without needing specific UVs, which works well for irregular virus models.
+
+---
+
+#### Technique
+
+Triplanar vein sampling: Projects a texture from three axes and blends them by surface normal.
+
+**Glow effect:** Adds a rhythmic pulse controlled by _Time and _PulseSpeed, giving a breathing look.
+
+**Rim lighting:** Adds a soft unlit rim around edges for readability and depth.
+
+The core of the vein calculation:
+
+float vein = triSampleR(_VeinTex, i.wPos * 0.5, N, _VeinScale);
+vein = pow(saturate(vein), _VeinContrast);
+float mask = saturate((vein - _VeinThreshold) / max(1e-3, 1.0 - _VeinThreshold));
+
+---
+
+#### Parameters and Usage
+
+_GlowIntensity, _PulseSpeed control the rhythm and brightness
+
+_RimPower, _RimIntensity define the edge glow softness
+
+_VeinScale and _VeinContrast adjust texture sharpness
+
+These are exposed as material sliders so designers can easily tweak per-enemy looks.
+
+---
+
+#### Result
+
+The result is a glowing, pulsating green organism that feels reactive and threatening. Because it’s unlit, the shader renders efficiently, which helps maintain frame rate during scenes with many enemies.
+
+---
+
+### Particle System — LungForest Spores
+
+**Locate:** `Assets/Scenes/GameScene.unity → LungForest/ForestFog (10)`
+
+
+![LungForest Spores Preview](./image/forestoflungs3.png)  
+
+This particle system creates a soft floating mist that spreads through the Lung Forest area. It represents microscopic spores drifting slowly in the air, helping the scene feel more humid and alive. The effect is subtle but constant, forming a calm “breathing” motion around the red trees and fences.
+
+---
+
+### Key Attributes
+
+**Shape:** Box emitter (1 × 0.02 × 1), emitting from the Volume to fill a thin layer close to the ground.
+A small random position offset (0.3) avoids perfect repetition.
+
+**Emission:** Steady emission rate of 5 particles per second, no bursts.
+
+**Particle Lifetime:** Around 8 seconds per particle, giving a continuous and gentle flow.
+
+**Speed & Size:** Very slow movement (0.05) and small start size (0.3), matching the low-gravity atmosphere of the lung interior.
+
+**Noise:** Low-frequency noise (0.5) with soft damping makes each particle slightly drift and sway, like being carried by invisible air currents.
+
+**Renderer:** Billboard mode using an Unlit translucent material (ParticlesUnlit), which keeps lighting simple and consistent under all camera angles.
+
+---
+
+#### Design Rationale
+
+The system aims for light, organic motion, like pollen or spores floating under red lung trees.
+The slow random drift makes the area feel deeper and more atmospheric, without distracting the player.
+Because the system loops and runs entirely on the GPU, it gives a rich ambient effect with minimal CPU cost.
+
+---
+
+#### Result
+
+When viewed in-game, the spores gently move across the slopes, catching the soft lighting from nearby shaders.
+They blend smoothly with the LakeDistort reflections and the glowing VirusBioGreen enemies, tying the whole microscopic world together into one continuous environment.
+
+---
 
 ## Summary of Contributions
 
@@ -214,8 +350,6 @@ At the visual design part, I wrote the shaders and designed the particle system 
 Additionally, I led the writing of the Evaluation Report and compiled the data and observation records of 10 participants.
  
 To summarise, I combined technical implementation and aesthetic design to strengthen the functionality and overall artistry of the Nano-Defender.
-
-
 
 ## References and External Resources
 

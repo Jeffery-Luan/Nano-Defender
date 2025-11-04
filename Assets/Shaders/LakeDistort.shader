@@ -35,13 +35,12 @@ Shader "Custom/LakeDistort"
             }
 
             fixed4 frag(v2f i):SV_Target{
-                // 简单波纹扭曲
+        
                 float w = sin((i.uv.x + _Time.y * _Speed) * 10) * 0.02;
                 float2 uv = i.uv + float2(w, w) * _Distort;
 
                 fixed4 col = tex2D(_MainTex, uv) * _Color;
 
-                // 发光脉冲
                 float pulse = abs(sin(_Time.y * 1.5));
                 col.rgb += col.rgb * _Emission * pulse * 0.5;
 
