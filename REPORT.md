@@ -7,7 +7,7 @@ see fit, but please keep the same general structure and headings.
 
 Remember that you should maintain the Game Design Document (GDD) in the
 `README.md` file (as discussed in the specification). We've provided a
-placeholder for it [here](README.md).
+placeholder for it [README](README.md).
 
 ## Table of Contents
 
@@ -85,6 +85,7 @@ Nov 5: Finalise report and prepare final submission
 ## Evaluation Report
 
 ### 1. Participants and Methodology
+
 A total of **five participants** took part in the evaluation, combining both **querying** (interview feedback) and **observational** (recorded gameplay) techniques.
 
 **Participants**  
@@ -97,6 +98,7 @@ Gameplay sessions were screen-recorded while researchers observed player behavio
 When participants finished gameplay, short interviews were conducted to collect qualitative feedback immediately on controls, visuals, and overall experience.
 
 **Data Collection Tools**  
+
 - On-screen recording and observer notes  
 - Audio-recorded post-game interviews  
 - Simple rating form for satisfaction and difficulty  
@@ -108,6 +110,7 @@ This mixed-method approach produced both **behavioral insights** and **subjectiv
 ### 2. Results and Findings
 
 #### Quantitative Summary
+
 | Metric | Average Result | Observation |
 |--------|----------------|-------------|
 | Average session length | 10 minutes | Tutorial ~1 min, main + boss ~7-9 min |
@@ -118,13 +121,15 @@ This mixed-method approach produced both **behavioral insights** and **subjectiv
 
 #### Qualitative Themes
 
-**Positive Feedback**
+### Positive Feedback
+
 - Controls were responsive and intuitive; players quickly adapted to movement and shooting.  
 - The *Blood Lake* and *Lung Leaf Forest* visuals were described as creative and atmospheric.  
 - People thought the idea of robots combating pathogens within a human body was original and creative.
 - Weapon effects and attack feedback felt smooth and satisfying.
 
-**Negative Feedback and Issues**
+### Negative Feedback and Issues
+
 - Several players did not realise robots were interactive; the **“Press E”** text was too small.  
 - Many did not know that dialogues continued when **E** was pressed multiple times.  
 - Tutorial lacked explicit guidance on interaction mechanics.  
@@ -147,18 +152,22 @@ This mixed-method approach produced both **behavioral insights** and **subjectiv
 ---
 
 ### 4. Discussion and Reflection
+
 This small-scale evaluation helped identify the most critical **usability and readability issues** early in development.  
 The combination of observation and interviews provided a balanced understanding of **player behavior** and **emotional response**.
 
 **Strengths:**  
+
 - Core gameplay was smooth and intuitive.  
 - The concept and environment design received strong positive feedback.  
 
 **Weaknesses:**  
+
 - Early UI prompts guidance were insufficient, and the tutorial was simple and lack of focus.
 - Sample size was limited (n = 5), mostly experienced FPS players.  
 
 **Future Improvements:**  
+
 - Introduce difficulty scaling or alternate movement speeds.  
 - Add clearer narrative cues and visual hints for interactions.  
 - Conduct follow-up tests with casual and non-FPS players.
@@ -166,11 +175,11 @@ The combination of observation and interviews provided a balanced understanding 
 ---
 
 ### 5. Summary
+
 Testing with five participants provided valuable feedback that directly informed meaningful updates.  
 Adjustments to **tutorial clarity**, **interaction prompts**, **movement balance**, and **shader visuals** all improved usability.
 Players in the final iteration described the game as **“more intuitive,” “visually balanced,” and “fun to control.”**  
 The evaluation demonstrated how structured playtesting can refine both **game design quality** and **overall player immersion**.
-
 
 ## Shaders and Special Effects
 
@@ -186,21 +195,20 @@ Technical Overview
 This shader produces a layered wave and ripple distortion effect combined with color modulation and emission pulsing.
 It operates entirely in the fragment stage, computing multiple trigonometric waveforms to distort the UV coordinates and dynamically blend colors.
 
-Wave Distortion: Combines two directional sine waves along X/Y axes (_WaveFreq, _WaveAmp) and a radial ripple based on the pixel’s UV distance from center (_RippleFreq, _RippleAmp, _RippleSpeed).
+Wave Distortion: Combines two directional sine waves along X/Y axes _WaveFreq, \_WaveAmp and a radial ripple based on the pixel's UV distance from center \_RippleFreq, \_RippleAmp, \_RippleSpeed.
+
 The result is a compound offset used to distort the texture sampling:
 
 float d = (xyWave + radialRipple) * _Distort;
 float2 uv = i.uv + float2(d, d);
 
-
-Color Blending: Gradually transitions between two color tints (_ColorA, _ColorB) using both time-based and radius-based interpolation.
+Color Blending: Gradually transitions between two color tints (\_ColorA, \_ColorB) using both time-based and radius-based interpolation.
 The _ColorBlend parameter controls the balance between these components.
 
 Emission Pulse: A synchronized glow oscillation tied to the ripple phase, achieved with:
 
-float pulse = 0.3 + 0.7 * abs(sin(t*1.6 + r*2.0));
-col.rgb += tint.rgb * _Emission * pulse;
-
+float pulse = 0.3 + 0.7 \* abs(sin(t*1.6 + r*2.0));
+col.rgb += tint.rgb \* _Emission * pulse;
 
 Rendering Settings:
 Transparent queue (Queue = "Transparent") with Blend SrcAlpha OneMinusSrcAlpha and ZWrite Off.
@@ -210,11 +218,10 @@ Integration with Unity
 
 A material exposes all parameters for artistic control.
 A linked script, LakeController.cs
-, dynamically adjusts _Distort, _RippleSpeed, and _Emission based on environmental triggers (e.g., wind strength or player proximity).
+, dynamically adjusts _Distort, \_RippleSpeed, and \_Emission based on environmental triggers (e.g., wind strength or player proximity).
 These values are updated in real-time via:
 
 lakeMaterial.SetFloat("_Emission", Mathf.Lerp(...));
-
 
 This demonstrates how C# scripts pass uniform parameters into the shader to synchronize world behavior with visual effects.
 
@@ -229,13 +236,12 @@ Pros: High visual impact, tunable parameters for multiple scenes, fully determin
 
 Trade-offs: Multiple sine computations increase fragment cost; transparency sorting may cause minor edge overlap.
 
-Optimizations: For low-end devices, reduce _RippleFreq and _Emission, or pre-bake slower animation rates.
+Optimizations: For low-end devices, reduce _RippleFreq and \_Emission, or pre-bake slower animation rates.
 
 Summary
 
 LakeDistortPlus represents a substantial improvement over the baseline water shader, combining multiple mathematical waveforms, temporal color transitions, and controlled glow effects.
 It integrates tightly with Unity’s rendering pipeline and scripting layer, achieving a rich and responsive surface effect suitable for marking.
-
 
 ### Shader B — VirusBioGreen_Unlit (Procedural Bioluminescent Surface)
 
@@ -252,8 +258,7 @@ VirusBioGreen_Unlit generates an animated emissive vein pattern entirely within 
 Triplanar Sampling:
 To avoid UV stretching on spherical or irregular meshes, the shader samples the vein texture along three orthogonal planes (X/Y/Z) and blends results by the surface normal weights:
 
-float vein = triSampleR(_VeinTex, i.wPos * 0.5, N, _VeinScale);
-
+float vein = triSampleR(_VeinTex, i.wPos * 0.5, N, \_VeinScale);
 
 This ensures seamless, non-repetitive detail across all directions.
 
@@ -261,17 +266,15 @@ Vein Mask Generation:
 The raw texture intensity is sharpened through contrast and threshold control:
 
 vein = pow(saturate(vein), _VeinContrast);
-float mask = saturate((vein - _VeinThreshold) / (1.0 - _VeinThreshold));
-
+float mask = saturate((vein - \_VeinThreshold) / (1.0 - \_VeinThreshold));
 
 The mask highlights brighter regions as glowing veins while suppressing darker tissue areas.
 
 Emissive Pulse:
 A sinusoidal time function produces rhythmic pulsation:
 
-float pulse = 0.5 + 0.5 * sin(_Time.y * _PulseSpeed);
-fixed3 glow = _GlowColor.rgb * (mask * _GlowIntensity * pulse);
-
+float pulse = 0.5 + 0.5 \* sin(_Time.y \* \_PulseSpeed);
+fixed3 glow = \_GlowColor.rgb \* (mask \* \_GlowIntensity * pulse);
 
 This creates a living, breathing glow that reflects organic energy cycles.
 
@@ -279,8 +282,7 @@ Subtle Rim Effect:
 A weak Fresnel term adds rim lighting for soft edge visibility without relying on scene lights:
 
 float fres = pow(1.0 - saturate(dot(N, V)), _RimPower);
-fixed3 rim = _RimColor.rgb * (fres * _RimIntensity);
-
+fixed3 rim = \_RimColor.rgb \* (fres \* \_RimIntensity);
 
 As an unlit shader, lighting is self-contained and independent of Unity’s light sources.
 
@@ -292,10 +294,9 @@ Integration with Unity
 
 This shader is used on virus cores, organ meshes, and glowing cells.
 A controller script (e.g., VirusGlowController.cs
-) dynamically adjusts _GlowIntensity and _PulseSpeed during gameplay:
+) dynamically adjusts _GlowIntensity and \_PulseSpeed during gameplay:
 
 material.SetFloat("_GlowIntensity", Mathf.Lerp(baseIntensity, hitIntensity, t));
-
 
 This linkage demonstrates how uniform parameters are animated through C# scripts in real time, connecting visual pulsation with gameplay events (e.g., enemy activation or damage).
 
@@ -312,7 +313,7 @@ Strengths: Rich visual depth, non-repetitive texture mapping, and high artistic 
 
 Trade-offs: Multiple texture samples per pixel (triplanar) increase fragment cost; mitigated by low-resolution textures and single-channel masks.
 
-Optimisations: Adjustable _VeinScale and _PulseSpeed for low-end builds; optional keyword to disable rim and halve texture reads.
+Optimisations: Adjustable _VeinScale and \_PulseSpeed for low-end builds; optional keyword to disable rim and halve texture reads.
 
 Summary
 
@@ -363,7 +364,6 @@ A lightweight script (LungParticleController.cs) manages dynamic emission based 
 
 var emission = particleSystem.emission;
 emission.rateOverTime = Mathf.Lerp(idleRate, activeRate, proximity);
-
 
 When the player enters specific zones or performs cleaning actions, emission briefly spikes to create a visible “burst” of airborne particles, reinforcing environmental feedback through motion.
 
