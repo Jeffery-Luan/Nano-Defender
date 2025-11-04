@@ -321,72 +321,6 @@ Together with LakeDistortPlus, it demonstrates a balance between transparent flu
 
 ## Particle System — LungForest (Ground-Level Airflow and Micro-Particle Effect)
 
-File: Assets/Particles/LungForest.prefab
-
-System Type: Unity Particle System (custom-tuned for environmental ambience)
-Purpose:
-LungForest is a large-scale, ground-level particle system designed to simulate airflow, suspended micro-particles, and misty respiration effects inside the lung environment.
-It enhances the sense of motion and scale within the microscopic world by visualising invisible air currents and providing subtle environmental feedback to the player.
-
-Technical Overview
-
-The system relies on controlled emission bursts, velocity gradients, and soft transparency blending to create a believable “breathing” atmosphere:
-
-Shape & Emission:
-The system uses a box-shaped emitter aligned with the terrain surface, covering a wide area of the lung environment.
-Emission rate varies with local triggers to imitate airflow intensity — slower in calm zones and denser near active chambers.
-
-Particle Appearance:
-
-Start Size: 0.08 – 0.15 units, producing fine dust-like motes.
-
-Start Color: Slightly desaturated blue-white to resemble illuminated particles in moist air.
-
-Texture: Soft circular sprite with alpha fall-off for smooth fading edges.
-
-Material: Uses an unlit transparent shader with Blend SrcAlpha OneMinusSrcAlpha for natural soft fading against the background.
-
-Motion Dynamics:
-
-Velocity over Lifetime: Slow upward drift (to mimic rising warm air) combined with small random turbulence via the Noise module.
-
-Force over Lifetime: A horizontal bias subtly guides flow direction along the tunnel’s axis.
-
-Gravity Modifier: Slight negative value keeps particles suspended longer, avoiding unnatural drops.
-
-Lifetime Control:
-Each particle lives 6–9 seconds before fading out through the Color over Lifetime gradient, transitioning from opaque white to near-transparent grey.
-
-Interaction and Control
-
-A lightweight script (LungParticleController.cs) manages dynamic emission based on player position and environment state:
-
-var emission = particleSystem.emission;
-emission.rateOverTime = Mathf.Lerp(idleRate, activeRate, proximity);
-
-
-When the player enters specific zones or performs cleaning actions, emission briefly spikes to create a visible “burst” of airborne particles, reinforcing environmental feedback through motion.
-
-Visual Results
-
-The effect creates a dense but gentle atmospheric layer that moves as if “breathing” with the world.
-Particles shimmer subtly under lighting, making the environment feel alive and reactive.
-(Insert demonstration image or GIF below)
-
-![LungForest Particle System](Reports/Media/LungForest.gif)
-
-Performance & Design Considerations
-
-Optimization: Maximum particle count capped at ~800 to prevent GPU overdraw; disabled collision and sub-emitters for efficiency.
-
-Scalability: Adjustable emission density and lifetime for lower-end builds.
-
-Design Rationale: Ground-level distribution avoids visual clutter around the player’s camera while maintaining volumetric presence across the scene.
-
-Summary
-
-The LungForest particle system acts as the ambient respiratory layer of the world, turning invisible airflow into a tangible, visually coherent motion field.
-It supports immersion, communicates environmental changes, and adds subtle realism without relying on expensive volumetric rendering.
 
 ## Summary of Contributions
 
@@ -410,7 +344,19 @@ I was mainly responsible for the map design of the earliest main levels of the g
 
 Yudong Luan — Personal Contribution
 
-xxxxxxxxxxxxx
+During the Nano-Defender project, I mainly contributed to game mechanics, technical implementation, visual effects, gameplay video editing and report evaluation.
+ 
+I implemented and optimised several core scripts, including Boss logic, interactinTrigger, and GunRayCast, to ensure the overall battlefield system was more natural and well-balanced. I added the whole world collider for deadbots, fences, and village objects to prevent clipping and abnormal interactions.
+ 
+In the Interaction module, I wrote the scripts and dialogue with deadbots to make the player link with the Nano-Defender immersively.
+ 
+At the visual design part, I wrote the shaders and designed the particle system at the Lung Forest independently.
+ 
+Additionally, I led the writing of the Evaluation Report and compiled the data and observation records of 10 participants.
+ 
+To summarise, I combined technical implementation and aesthetic design to strengthen the functionality and overall artistry of the Nano-Defender.
+
+
 
 ## References and External Resources
 
