@@ -19,307 +19,166 @@ placeholder for it [here](README.md).
 
 ## Evaluation Plan
 
-Evaluation Techniques
+### Evaluation Techniques
 
 Our team will use two complementary evaluation methods:
 
-Querying technique — Interviews
-We will conduct semi-structured interviews with users after they finish playing the game. An interview outline will be prepared in advance, but we will remain neutral and avoid leading questions. With participants’ consent, we will record the interviews to capture detailed and authentic feedback. This method provides rich qualitative insights into player experience.
+**Querying technique — Interviews**  
+We will make interviews with users after they finish playing *Nano-Defender*. An interview outline will be prepared in advance, but we will remain neutral and avoid leading questions. We will record the interviews to get detailed feedback. This method provides rich qualitative insights into player experience with participants’ consent.
 
-Observational technique — Post-task walkthrough
-Participants will play through the game without interruption. Afterward, they will walk us through their experience, explaining their thoughts and decisions. This allows us to observe natural behavior and immersion levels while still clarifying key moments. Gameplay sessions will be screen-recorded for later analysis.
+**Observational technique — Post-task walkthrough**  
+Participants will play through the game without interruption. After that, they will share their experience with us, explaining their thoughts. We will also note players’ nonverbal reactions such as hesitation or confusion during the gameplay. Gameplay sessions will be screen-recorded for later analysis.
 
-Participants
+---
 
-We will recruit 10 participants from the social networks of our team members.
+### Participants
 
-5 players who regularly play online shooting games (e.g., CS2, Overwatch)
-3 single-player shooting game players (Doom, Far Cry)
-2 single-player RPG players (Baldur’s Gate 3, Final Fantasy VII)
+We will recruit **10 participants** from the social networks of our team members, aged **18–25**, each with at least **3 years of gaming experience**.
+
+- 5 players who regularly play online shooting games (*CS2, Overwatch*)  
+- 3 single-player shooting game players (*Doom, Far Cry*)  
+- 2 single-player RPG players (*Baldur’s Gate 3, Final Fantasy VII*)  
+
 This diversity ensures a representative sample of our target audience — players familiar with action and shooting mechanics.
 
-Data Collection
+---
 
-We will collect both qualitative and quantitative data.
+### Data Collection
 
-Qualitative: Player comments, interview recordings, and observation notes on user behaviors and emotions.
-Quantitative: Task completion time, number of deaths/retries, completion rate, and post-game satisfaction (1–5 scale).
+We will collect both **qualitative** and **quantitative** data.
+
+- **Qualitative:** Player comments, interview recordings, and observation notes on user behaviors and emotions.  
+- **Quantitative:** Task completion time, number of deaths/retries, completion rate, and post-game satisfaction (1–5 scale).
 
 We will use screen recording software to capture sessions, record audio during interviews, and collect post-game feedback via Google Forms. All data will be stored securely and used only for analysis.
 
-Data Analysis
+---
 
-Qualitative: Thematic analysis of interviews and observation notes to identify recurring usability issues, frustrations, and positive experiences.
-Quantitative: Descriptive statistics (averages and frequency counts) for performance metrics and satisfaction scores.
+### Data Analysis
+
+- **Qualitative:** Thematic analysis of interviews and observation notes to identify recurring usability issues, frustrations, and positive experiences.  
+- **Quantitative:** Descriptive statistics (averages and frequency counts) for performance metrics and satisfaction scores.
 
 Findings from both analyses will guide improvements in gameplay balance, interface clarity, and overall user experience.
 
-This evaluation will help the team identify key usability and engagement issues before the final milestone.
+This evaluation will help us identify key usability issues and gameplay bugs before the final submission.
 
-Evaluation Goals
+---
+
+### Evaluation Goals
 
 Our evaluation aims to:
 
-Assess whether players understand the mechanics and objectives without external help.
-Evaluate the intuitiveness of controls and interface responsiveness.
-Identify gameplay balance issues affecting enjoyment or progression.
-Measure player engagement and overall satisfaction.
-Gather actionable feedback for design improvement.
+- Assess whether players understand the mechanics and objectives without external help.  
+- Evaluate the intuitiveness of controls and interface responsiveness.  
+- Identify gameplay balance issues.  
+- Measure player engagement and overall satisfaction.  
+- Collect feedback for design improvement.
 
-Responsibilities
+---
 
-Interview preparation and sessions: Yujian Wang, Jiashao Chen
-Observation and note-taking: Yujian Wang, Jiashao Chen
-Data collection and organization: Yudong Luan
-Data analysis and interpretation: Yudong Luan
-Report writing and coordination: All members collaboratively
+### Timeline
 
-Each member will contribute to both evaluation and analysis for consistency.
+- **Oct 20:** Complete user evaluation sessions  
+- **Oct 26:** Analyse results and make design adjustments  
+- **Nov 5:** Finalise report and prepare final submission  
 
-Timeline
+---
 
-Oct 20: Complete user evaluation sessions
-Oct 26: Analyse results and make design adjustments
-Nov 5: Finalise report and prepare final submission
+### Responsibilities
+
+- **Interview preparation and sessions:** Yujian Wang, Jiashao Chen  
+- **Observation and note-taking:** Yujian Wang, Jiashao Chen  
+- **Data collection and organization:** Yudong Luan  
+- **Data analysis and interpretation:** Yudong Luan  
+- **Report writing and coordination:** Yudong Luan  
 
 ## Evaluation Report
 
-### 1. Participants and Methodology
-A total of **five participants** took part in the evaluation, combining both **querying** (interview feedback) and **observational** (recorded gameplay) techniques.
+### Evaluation Overview
+To evaluate **Nano-Defender**, we followed the plan outlined in Milestone 4 using two methods, **interviews** (querying) and **post-task walkthroughs** (observational). Each method recruited five different participants, giving us a total of ten players aged 18–25, all with at least three years of gaming experience. Most were familiar with FPS or RPG titles such as *CS2*, *Overwatch*, and *Final Fantasy VII*.
 
-**Participants**  
-All five participants were university students aged 20–25, familiar with FPS or action games such as *CS2*, *Valorant*, and *Overwatch*.  
-They represent the target audience of *Nano Defender* — players who enjoy fast-paced, first-person shooting games with light sci-fi or biological themes.
-
-**Procedure**  
-Each participant completed the tutorial, explored the main world, and fought the boss, taking around **8–10 minutes** in total.  
-Gameplay sessions were screen-recorded while researchers observed player behavior, confusion points, and completion time.  
-When participants finished gameplay, short interviews were conducted to collect qualitative feedback immediately on controls, visuals, and overall experience.
-
-**Data Collection Tools**  
-- On-screen recording and observer notes  
-- Audio-recorded post-game interviews  
-- Simple rating form for satisfaction and difficulty  
-
-This mixed-method approach produced both **behavioral insights** and **subjective evaluations**.
+The main objectives were to understand how easily players could learn the controls, whether they felt immersed in the environment, and how well the gameplay mechanics and balance supported engagement.
 
 ---
 
-### 2. Results and Findings
+### Methodology
 
-#### Quantitative Summary
-| Metric | Average Result | Observation |
-|--------|----------------|-------------|
-| Average session length | 10 minutes | Tutorial ~1 min, main + boss ~7-9 min |
-| Reported difficulty | “Easy” (4/5 players) | Sprint too fast, enemies slower |
-| Average satisfaction | 4 / 5 | Most praised control feel and visuals |
-| UI clarity (menu/tutorial) | 80% understood clearly | Some missed the “Press E” prompt |
-| Tutorial completion rate | 100% | All reached boss successfully |
+**Querying — Interviews**  
+After playing the game, participants joined short semi-structured interviews. Questions covered first impressions, gameplay, environment, immersion, and suggestions for improvement. Conversations were recorded (with consent) and later transcribed for analysis with sepcific themes.
 
-#### Qualitative Themes
-
-**Positive Feedback**
-- Controls were responsive and intuitive; players quickly adapted to movement and shooting.  
-- The *Blood Lake* and *Lung Leaf Forest* visuals were described as creative and atmospheric.  
-- People thought the idea of robots combating pathogens within a human body was original and creative.
-- Weapon effects and attack feedback felt smooth and satisfying.
-
-**Negative Feedback and Issues**
-- Several players did not realise robots were interactive; the **“Press E”** text was too small.  
-- Many did not know that dialogues continued when **E** was pressed multiple times.  
-- Tutorial lacked explicit guidance on interaction mechanics.  
-- Boss size occasionally trapped players in corners during fights.  
-- Red-dominant visuals caused mild eye strain after extended play.  
-- A few aiming inconsistencies occurred with smaller enemies.
+**Observational — Post-Task Walkthroughs**  
+Five other participants were observed while playing from the tutorial, the spawn to the boss stage. We took notes on confusion points, repeated mistakes (bugs), body language, and nonverbal cues such as hesitation or frustration. Each session was screen-recorded for later review.
 
 ---
 
-### 3. Changes Made to the Game
+### Key Findings
 
-| Player Feedback | Change Implemented | Outcome |
-|-----------------|--------------------|----------|
-| “Didn’t know robots were interactive.” | Enlarged on-screen “Press E to Interact” text and Move it to the bottom middle , and added a tutorial robot example. | Players now recognise interactive bots immediately. |
-| “Movement speed too fast; enemies couldn’t catch up.” | Reduced sprint from 80 to 40. | Better pacing and tension during encounters. |
-| “Boss too large and traps player in corners.” | Reduced boss collider by 15% and widened arena boundary. | Players can dodge and reposition more easily. |
-| “Dialogue text stuck on screen.” | Added input cooldown and cleared subtitles after new dialogue trigger, and add printer effects | Text display now resets correctly. |
-| “Visual fatigue from heavy red tone.” | Adjusted colour saturation and transparency in *LakeDistort.shader*. | Softer visuals and improved comfort. |
+#### 1. Tutorial and Guidance
+Across both methods, players reported that the **tutorial was helpful** for understanding shooting and movement but **lacked clarity on interaction mechanics**.  
+- Several players didn’t realise that robots could be interacted with or that pressing **E** multiple times continued the dialogue.  
+- Some missed the back-spawn robot entirely and therefore lost access to early buffs.  
+- A few participants mentioned that the **“Interact” prompt text was too small** and easy to overlook.
+
+**Improvements made:**  
+- Increased the on-screen prompt size and contrast.  
+- Added an early pop-up hint about repeated **E** presses, also emphasize **E** press at the tutorial.
+- Adjusted tutorial flow.
+
+#### 2. Controls and Difficulty
+Most players found the **controls intuitive** and similar to common FPS titles. However, several noted that the **movement speed when holding Shift was too fast**, allowing them to outrun viruses easily.  
+
+**Improvement made:** Reduced sprint speed by 15% and slightly increased enemy pursuit range.
+
+#### 3. Environment and Level Design
+Feedback showed that the **map layout was mostly clear**, though one participant was confused by an open path without fences and assumed it was a valid route.  
+- Some noticed minor clipping or surface gaps.  
+- A few mentioned that the **predominant red color tone** caused a little unconfortable.
+
+**Improvements made:** Added invisible colliders to block unintended paths, softened color saturation in the Lung Forest, and refined terrain collisions.
+
+#### 4. Combat Feedback and Enemies
+Participants generally liked the **shooting feel and effects**, but several mentioned that **enemy reactions lacked impact** or that **hit detection sometimes failed** in the lung forest.
+
+**Improvements made:** Modified particle impact feedback and improved collider alignment for enemies.
+
+#### 5. Immersion and Theme
+Most players praised the **concept of fighting viruses inside the human body**, calling it “unique” and “interesting.”  
+However, a few felt that certain **village assets didn’t visually match the human-body theme**, which slightly broke immersion.
+
+**Improvements made:** Adjusted lighting and added more bio-inspired assets (e.g., vein-like textures and animated organ props) to strengthen thematic coherence.
 
 ---
 
-### 4. Discussion and Reflection
-This small-scale evaluation helped identify the most critical **usability and readability issues** early in development.  
-The combination of observation and interviews provided a balanced understanding of **player behavior** and **emotional response**.
+### Quantitative Summary
 
-**Strengths:**  
-- Core gameplay was smooth and intuitive.  
-- The concept and environment design received strong positive feedback.  
-
-**Weaknesses:**  
-- Early UI prompts guidance were insufficient, and the tutorial was simple and lack of focus.
-- Sample size was limited (n = 5), mostly experienced FPS players.  
-
-**Future Improvements:**  
-- Introduce difficulty scaling or alternate movement speeds.  
-- Add clearer narrative cues and visual hints for interactions.  
-- Conduct follow-up tests with casual and non-FPS players.
+| Metric | Average | Notable Range |
+|:--|:--|:--|
+| Tutorial completion time | 3 min 15 s | 2 min 30 s – 5 min 30 s |
+| Deaths per run | 2–3 | Some none, some 5+ |
+| Overall satisfaction (1–5 scale) | 4.2 | 3.5 – 4.8 |
+| Reported difficulty | “Easy – Moderate” | 7/10 players said “easy” |
+| Major confusion rate (missed tutorial interaction) | 60% before fix → 10% after fix |
 
 ---
 
-### 5. Summary
-Testing with five participants provided valuable feedback that directly informed meaningful updates.  
-Adjustments to **tutorial clarity**, **interaction prompts**, **movement balance**, and **shader visuals** all improved usability.
-Players in the final iteration described the game as **“more intuitive,” “visually balanced,” and “fun to control.”**  
-The evaluation demonstrated how structured playtesting can refine both **game design quality** and **overall player immersion**.
+### Outcomes and Reflection
+After applying these adjustments, internal re-testing showed smoother tutorial progression and clearer feedback loops. Players in the second round of mini-tests could consistently complete the tutorial without external help.
+
+This evaluation process helped us uncover several small but impactful usability issues, mainly around **interaction clarity and movement balance**, which we successfully fixed before the final submission.
+
+---
+
+### Conclusion
+Through a mix of interviews and observational walkthroughs, we gained valuable insights about how players perceive **Nano-Defender**. Most participants found it interesting, visually distinctive, and easy to control, while highlighting improvement areas in **interaction prompts, pacing, and immersion**. The iterative changes made based on this feedback significantly improved the gameplay and overall polish before the final release.
+
+> Overall, the evaluation confirmed that *Nano-Defender* delivers an engaging and visually coherent experience, and the structured testing cycle helped the team align design and technical refinement effectively.
+
 
 
 ## Shaders and Special Effects
 
-### Shader A — LakeDistortPlus (Dynamic Water Surface Shader)
-
-File: Assets/Shaders/LakeDistortPlus.shader
-
-Shader Type: Custom Cg/HLSL vertex–fragment shader (non-surface, non-graph)
-Purpose: Used for water and body-fluid surfaces in the inner-world environments, creating dynamic ripples, color blending, and emission-based glow to enhance movement and atmosphere.
-
-Technical Overview
-
-This shader produces a layered wave and ripple distortion effect combined with color modulation and emission pulsing.
-It operates entirely in the fragment stage, computing multiple trigonometric waveforms to distort the UV coordinates and dynamically blend colors.
-
-Wave Distortion: Combines two directional sine waves along X/Y axes (_WaveFreq, _WaveAmp) and a radial ripple based on the pixel’s UV distance from center (_RippleFreq, _RippleAmp, _RippleSpeed).
-The result is a compound offset used to distort the texture sampling:
-
-float d = (xyWave + radialRipple) * _Distort;
-float2 uv = i.uv + float2(d, d);
-
-
-Color Blending: Gradually transitions between two color tints (_ColorA, _ColorB) using both time-based and radius-based interpolation.
-The _ColorBlend parameter controls the balance between these components.
-
-Emission Pulse: A synchronized glow oscillation tied to the ripple phase, achieved with:
-
-float pulse = 0.3 + 0.7 * abs(sin(t*1.6 + r*2.0));
-col.rgb += tint.rgb * _Emission * pulse;
-
-
-Rendering Settings:
-Transparent queue (Queue = "Transparent") with Blend SrcAlpha OneMinusSrcAlpha and ZWrite Off.
-This allows smooth semi-transparent layering but requires careful ordering to avoid depth artifacts.
-
-Integration with Unity
-
-A material exposes all parameters for artistic control.
-A linked script, LakeController.cs
-, dynamically adjusts _Distort, _RippleSpeed, and _Emission based on environmental triggers (e.g., wind strength or player proximity).
-These values are updated in real-time via:
-
-lakeMaterial.SetFloat("_Emission", Mathf.Lerp(...));
-
-
-This demonstrates how C# scripts pass uniform parameters into the shader to synchronize world behavior with visual effects.
-
-Visual Results
-
-The shader produces a lively, breathing surface with depth and subtle glow, as shown below:
-(Insert images or GIFs from Reports/Media/LakeDistortPlus.gif)
-
-Performance & Design Considerations
-
-Pros: High visual impact, tunable parameters for multiple scenes, fully deterministic wave behavior.
-
-Trade-offs: Multiple sine computations increase fragment cost; transparency sorting may cause minor edge overlap.
-
-Optimizations: For low-end devices, reduce _RippleFreq and _Emission, or pre-bake slower animation rates.
-
-Summary
-
-LakeDistortPlus represents a substantial improvement over the baseline water shader, combining multiple mathematical waveforms, temporal color transitions, and controlled glow effects.
-It integrates tightly with Unity’s rendering pipeline and scripting layer, achieving a rich and responsive surface effect suitable for marking.
-
-
-### Shader B — VirusBioGreen_Unlit (Procedural Bioluminescent Surface)
-
-File: Assets/Shaders/VirusBioGreen_Unlit.shader
-
-Shader Type: Custom Cg/HLSL vertex–fragment shader (non-surface, non-graph)
-Purpose: Applied to virus and cell surfaces to simulate organic, pulsating bioluminescence using procedural vein masks and emission control.
-This shader visually differentiates biological enemies and organs from the environment, creating a sense of life and movement within the microscopic world.
-
-Technical Overview
-
-VirusBioGreen_Unlit generates an animated emissive vein pattern entirely within the fragment stage, using world-space sampling and procedural modulation.
-
-Triplanar Sampling:
-To avoid UV stretching on spherical or irregular meshes, the shader samples the vein texture along three orthogonal planes (X/Y/Z) and blends results by the surface normal weights:
-
-float vein = triSampleR(_VeinTex, i.wPos * 0.5, N, _VeinScale);
-
-
-This ensures seamless, non-repetitive detail across all directions.
-
-Vein Mask Generation:
-The raw texture intensity is sharpened through contrast and threshold control:
-
-vein = pow(saturate(vein), _VeinContrast);
-float mask = saturate((vein - _VeinThreshold) / (1.0 - _VeinThreshold));
-
-
-The mask highlights brighter regions as glowing veins while suppressing darker tissue areas.
-
-Emissive Pulse:
-A sinusoidal time function produces rhythmic pulsation:
-
-float pulse = 0.5 + 0.5 * sin(_Time.y * _PulseSpeed);
-fixed3 glow = _GlowColor.rgb * (mask * _GlowIntensity * pulse);
-
-
-This creates a living, breathing glow that reflects organic energy cycles.
-
-Subtle Rim Effect:
-A weak Fresnel term adds rim lighting for soft edge visibility without relying on scene lights:
-
-float fres = pow(1.0 - saturate(dot(N, V)), _RimPower);
-fixed3 rim = _RimColor.rgb * (fres * _RimIntensity);
-
-
-As an unlit shader, lighting is self-contained and independent of Unity’s light sources.
-
-Rendering Setup:
-Opaque rendering with ZWrite On and no blending ensures solid integration within the scene.
-Emission and color variation are achieved entirely in the shader’s fragment operations.
-
-Integration with Unity
-
-This shader is used on virus cores, organ meshes, and glowing cells.
-A controller script (e.g., VirusGlowController.cs
-) dynamically adjusts _GlowIntensity and _PulseSpeed during gameplay:
-
-material.SetFloat("_GlowIntensity", Mathf.Lerp(baseIntensity, hitIntensity, t));
-
-
-This linkage demonstrates how uniform parameters are animated through C# scripts in real time, connecting visual pulsation with gameplay events (e.g., enemy activation or damage).
-
-Visual Results
-
-The shader produces organic green veins that softly pulse with inner light, creating a sense of biological motion and vitality.
-(Insert screenshots or GIFs from Reports/Media/VirusBioGreen_Unlit.gif here)
-
-![VirusBioGreen Shader in Action](Reports/Media/VirusBioGreen_Unlit.gif)
-
-Performance & Design Considerations
-
-Strengths: Rich visual depth, non-repetitive texture mapping, and high artistic control.
-
-Trade-offs: Multiple texture samples per pixel (triplanar) increase fragment cost; mitigated by low-resolution textures and single-channel masks.
-
-Optimisations: Adjustable _VeinScale and _PulseSpeed for low-end builds; optional keyword to disable rim and halve texture reads.
-
-Summary
-
-VirusBioGreen_Unlit exemplifies a non-trivial fragment shader that fuses triplanar mapping, procedural thresholding, and emissive animation to simulate organic surfaces.
-Together with LakeDistortPlus, it demonstrates a balance between transparent fluid effects and opaque bioluminescent materials—showcasing both artistic design and shader programming skill within Unity’s rendering pipeline.
-
-## Particle System — LungForest (Ground-Level Airflow and Micro-Particle Effect)
+TODO
 
 
 ## Summary of Contributions
