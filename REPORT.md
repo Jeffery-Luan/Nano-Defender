@@ -414,6 +414,22 @@ xxxxxxxxxxxxx
 
 ## References and External Resources
 
-TODO - see specification for details
+The following external assets and resources were used in the development of the project:
+Robot Model: “360 Sphere Robot” — downloaded from [Sketchfab](https://sketchfab.com/3d-models/360-sphere-robot-a0bd28b7133648848427a5c27975611b).
+This model was used as the main player character (nanobot) in the game.
 
+Background Music (BGM):
 
+Intro Theme: from [Pixabay – Kevin MacLeod Collection](https://pixabay.com/music/search/kevin%20macleod)
+
+Battle Theme: [Pixabay – Battle of the Dragons](https://pixabay.com/music/search/battle%20of%20the%20dragons/?content_type=authentic)
+
+Victory Theme: [Pixabay – Level Up Success](https://pixabay.com/music/search/level%20up%20success/?content_type=authentic)
+
+These tracks were used for scene-based music transitions.
+
+Sound Effects:
+Gunfire sound effect sourced from [Envato Elements](https://elements.envato.com/gun-59PZ3QP?utm_source=mixkit&utm_medium=referral&utm_campaign=elements_mixkit_cs_sfx_tag_31JULY2024).
+
+FPS Controller Package:
+Unity’s official Starter Assets – [First Person Character Controller](:https://assetstore.unity.com/packages/essentials/starter-assets-firstperson-updates-in-new-charactercontroller-pa-196525#content)
